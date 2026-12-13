@@ -1,0 +1,294 @@
+# Rudra Sawant
+
+I build AI that has to defend its answers.
+
+Multi-agent debate, video pipelines, and the visuals for the events I run.
+
+Electronics and Telecommunication student in Mumbai. I headed graphic design for my college Robotics Club and I'm leading the LOOP 2.0 hackathon.
+
+## How to read this
+
+- Direct evidence: Reviewed source code or an artefact shows this was implemented.
+- Inferred capability: Follows from several reviewed pieces of evidence under an explicit rule.
+- Transferable capability: Related work exists, but nothing demonstrates this exact thing.
+- Self-reported: Stated by Rudra or listed in a project, with no reviewed implementation.
+- Exploring: Currently being studied. Not yet used in a finished project.
+- Not established: The portfolio contains no evidence for this.
+
+Standing limitations:
+
+- All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.
+- Years of experience, degrees and similar eligibility conditions are listed but not assessed.
+
+## Projects
+
+### Ghost CLI
+
+A command-line tool that watches a command, diagnoses its crash, has three model roles debate a patch and shows you the diff before applying it.
+
+- Status: Prototype, needs model updates to run
+- Repository: https://github.com/rudra-swnt-12/ghost-cli
+- Stack (as declared): Python, Typer, Rich, GitPython, Groq
+- Limit: Patched code is not executed or tested before you apply it.
+- Limit: The debate is a single round, and line-level blame is not implemented yet.
+- Limit: The code names some Groq models that have since been retired, so it needs updating before it will run.
+- Reviewed evidence (ev-ghost-cli-language): The tool is implemented in Python.
+- Reviewed evidence (ev-ghost-cli-wrapper): Wraps a command and captures its error output when it fails, or reads a log file.
+- Reviewed evidence (ev-ghost-cli-model-diagnosis): Asks a model for a root cause, suspect file and line, using Groq models.
+- Reviewed evidence (ev-ghost-cli-debate): Runs one round of defence, prosecution and verdict against a written set of repair rules.
+- Reviewed evidence (ev-ghost-cli-approval): Shows a diff, asks for confirmation, backs up the file and supports rollback.
+
+### Prism
+
+A pipeline that streams video frames through Kafka, runs YOLOv8 on Triton and stores vectors in Milvus so you can search with an image.
+
+- Status: Prototype
+- Repository: https://github.com/rudra-swnt-12/prism
+- Stack (as declared): Python, Apache Kafka, NVIDIA Triton, YOLOv8, Milvus, FastAPI, OpenCV, Docker
+- Limit: Search is by image only. There are no text queries.
+- Limit: The vector is a slice of raw detector output, not a trained image embedding, so match quality is unmeasured.
+- Limit: Returned timestamps record when a frame was ingested, not its position in the video.
+- Reviewed evidence (ev-prism-language): The pipeline is implemented in Python.
+- Reviewed evidence (ev-prism-producer): A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka.
+- Reviewed evidence (ev-prism-consumer): A consumer runs each frame through YOLOv8 on Triton Inference Server.
+- Reviewed evidence (ev-prism-onnx): The YOLOv8 model is exported to ONNX, which needed an opset compatibility change.
+- Reviewed evidence (ev-prism-milvus): The first 8,400 values of the flattened detector output are stored as the frame's vector in Milvus (IVF_FLAT index, L2 distance).
+- Reviewed evidence (ev-prism-search): A FastAPI endpoint accepts a query image and returns the closest stored frames.
+
+### GlassBox
+
+A small Apple MLX experiment that extracts a direction from a model's activations and adds it back during generation without changing the weights.
+
+- Status: Experimental
+- Repository: https://github.com/rudra-swnt-12/glassbox
+- Stack (as declared): Python, Apple MLX, NumPy, Qwen2.5-1.5B-Instruct
+- Limit: Eight pairs is a very small probe set and there is no quantitative evaluation.
+- Limit: Steering does not guarantee truthfulness or factual correctness.
+- Reviewed evidence (ev-glassbox-language): The experiment is implemented in Python.
+- Reviewed evidence (ev-glassbox-activations): Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.
+- Reviewed evidence (ev-glassbox-vector): A steering vector is built from eight pairs of true and false statements.
+- Reviewed evidence (ev-glassbox-wrapper): A wrapper layer adds the vector, scaled by a configurable coefficient, during generation.
+
+### LLM Court
+
+A LangGraph loop in which one model writes code, another attacks it and a judge can send it back, up to three times.
+
+- Status: Prototype
+- Repository: https://github.com/rudra-swnt-12/llm_court
+- Stack (as declared): Python, LangGraph, Groq, PostgreSQL, pgvector, Docker Compose
+- Limit: The retrieval node is defined but the current graph never routes to it.
+- Limit: The judge is a model. A pass is not proof that the code is correct.
+- Limit: Some configured Groq models have since been retired.
+- Reviewed evidence (ev-llm-court-language): The system is implemented in Python.
+- Reviewed evidence (ev-llm-court-graph): A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.
+- Reviewed evidence (ev-llm-court-vision): An optional investigator step reads a screenshot with a vision model.
+- Reviewed evidence (ev-llm-court-pgvector): Code for retrieving similar past cases from PostgreSQL with pgvector.
+
+### Orion
+
+An agent that turns an alert into hypotheses, tests them with Prometheus and Loki queries over MCP and writes a conclusion.
+
+- Status: Prototype on simulated infrastructure
+- Repository: https://github.com/rudra-swnt-12/orion
+- Stack (as declared): Python, LangGraph, LlamaIndex, FastMCP, Prometheus, Loki, Grafana, FastAPI
+- Limit: It runs against a simulated system and is not production incident-management experience.
+- Limit: Root-cause accuracy has not been evaluated.
+- Reviewed evidence (ev-orion-language): The agent is implemented in Python.
+- Reviewed evidence (ev-orion-pipeline): A three-step LangGraph pipeline of expand, evaluate and synthesise.
+- Reviewed evidence (ev-orion-retrieval): Retrieval over a small knowledge base of runbooks and postmortems with LlamaIndex.
+- Reviewed evidence (ev-orion-mcp): MCP servers for Prometheus and Loki, with tool calls run in parallel.
+- Reviewed evidence (ev-orion-sandbox): A Docker Compose sandbox with a fake application.
+
+### LLM Quantization Benchmark
+
+A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B, meant to run on an NVIDIA GPU.
+
+- Status: Experiment
+- Repository: https://github.com/rudra-swnt-12/llm-quantization-benchmark
+- Stack (as declared): PyTorch, Transformers, bitsandbytes, pynvml
+- Reviewed evidence (ev-quantization-benchmark): A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B.
+
+### Orbit
+
+A collaboration and project management app with chat, tasks and AI summaries.
+
+- Status: Prototype
+- Repository: https://github.com/rudra-swnt-12/orbit
+- Stack (as declared): Next.js, TypeScript, FastAPI, WebSockets, Supabase
+
+### Generative Data Studio
+
+Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.
+
+- Status: Prototype
+- Repository: https://github.com/rudra-swnt-12/Generative_Data_Studio
+- Stack (as declared): Pandas, SDV, CTGAN, ydata-profiling
+- Reviewed evidence (ev-generative-data-studio): Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.
+
+### VOLO
+
+YOLOv8 object detection and instance segmentation scripts.
+
+- Status: Demonstration
+- Repository: https://github.com/rudra-swnt-12/VOLO
+- Stack (as declared): PyTorch, Ultralytics, OpenCV
+- Reviewed evidence (ev-volo): YOLOv8 object detection and instance segmentation scripts.
+
+### XSX
+
+A loop where a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds. Syntax is judged by a model, not a compiler.
+
+- Status: Experimental
+- Repository: https://github.com/rudra-swnt-12/xsx
+- Stack (as declared): Python, LangGraph, Chainlit
+- Reviewed evidence (ev-xsx): A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.
+
+### Fr AI
+
+A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.
+
+- Status: Experimental
+- Repository: https://github.com/rudra-swnt-12/Fr_AI
+- Stack (as declared): OpenCV, BLIP, Ollama
+- Reviewed evidence (ev-fr-ai): A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.
+
+### Soil-pH-ViT
+
+Vision Transformer regression trained on synthetic imagery with random labels. It is not validated on real soil.
+
+- Status: Proof of concept
+- Repository: https://github.com/rudra-swnt-12/Soil-pH-ViT
+- Stack (as declared): PyTorch, Vision Transformer
+- Reviewed evidence (ev-soil-ph-vit): Vision Transformer regression trained on synthetic imagery.
+
+### Student Performance Indicator
+
+Student score prediction project.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/Student_performance_Indicator
+- Stack (as declared): not stated
+
+### Customer Churn Predictor
+
+Customer churn prediction project.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/Customer_Churn_Predictor
+- Stack (as declared): not stated
+
+### Crop Disease Prediction
+
+Agricultural machine learning project.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/Crop-DiseasePrediction-Model
+- Stack (as declared): not stated
+
+### Algerian Forest Model
+
+Machine learning project on forest data.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/Algerian_Forest_Model
+- Stack (as declared): not stated
+
+### WAF Model
+
+Web application firewall machine learning experiment.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/WAF_Model
+- Stack (as declared): not stated
+
+### Python Course 101
+
+Beginner Python learning material.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/python_Course101
+- Stack (as declared): not stated
+
+### Small games
+
+Snake, Pong and a turtle race in Python.
+
+- Status: not stated
+- Repository: https://github.com/rudra-swnt-12/Misc_Projs-101
+- Stack (as declared): not stated
+
+## Skills and how well each is evidenced
+
+### AI and machine learning
+- PyTorch: Direct evidence
+- TensorFlow: Self-reported
+- Keras: Self-reported
+- scikit-learn: Self-reported
+- OpenCV: Direct evidence
+- Transformers: Self-reported
+- YOLO: Direct evidence
+- Vision Transformers: Direct evidence
+- MLX: Direct evidence
+- LLM inference and quantization: Direct evidence
+
+### Generative and agentic AI
+- LangGraph: Direct evidence
+- LangChain: Self-reported
+- RAG: Inferred capability
+- MCP: Direct evidence
+- Tree of Thoughts: Self-reported
+- Multi-agent architectures: Inferred capability
+- LLM-as-a-Judge: Direct evidence
+- Vector databases: Inferred capability
+
+### Backend and infrastructure
+- FastAPI: Direct evidence
+- Docker: Direct evidence
+- PostgreSQL: Self-reported
+- pgvector: Self-reported
+- Kafka: Direct evidence
+- Milvus: Direct evidence
+- NVIDIA Triton: Direct evidence
+- Prometheus: Direct evidence
+- Loki: Direct evidence
+- Grafana: Self-reported
+- WebSockets: Self-reported
+- Supabase: Self-reported
+
+### Languages
+- Python: Direct evidence
+- C++: Self-reported
+- C: Self-reported
+- JavaScript: Self-reported
+- TypeScript: Direct evidence
+- Bash: Self-reported
+
+### Data science
+- Pandas: Direct evidence
+- NumPy: Self-reported
+- Matplotlib: Self-reported
+- Plotly: Self-reported
+- SDV: Direct evidence
+- CTGAN: Direct evidence
+- ydata-profiling: Direct evidence
+- Statistical analysis: Direct evidence
+
+### Design and frontend
+- Figma: Self-reported
+- Canva: Self-reported
+- Adobe Illustrator: Self-reported
+- React: Direct evidence
+- Next.js: Direct evidence
+- Tailwind CSS: Direct evidence
+- Framer Motion: Self-reported
+
+## Experience
+
+- LOOP 2.0, national-level hackathon, Main Lead (Upcoming)
+- e-Yantra Robotics Competition, IIT Bombay, Competitor, theme "Hola The Explorer" (Completed Stage 1)
+- College Robotics Club, Head of Graphic Designing
+- College Robotics Club, Programming Team member
+- LOOP, national-level hackathon, Organiser (Completed)
+- RoboMania, national-level robotics event, Organiser (Completed)
+- RoboWars, Participant
+

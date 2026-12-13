@@ -1,0 +1,19 @@
+{
+ "schema_version": "1.0",
+ "research": [
+  {
+   "title": "Data structures and algorithms in C++",
+   "stage": "Learning",
+   "body": "Building deeper algorithmic understanding.",
+   "public": true,
+   "id": "research-data-structures-and-algorithms-in-c"
+  },
+  {
+   "title": "Deploying and optimising intelligent systems",
+   "stage": "Future interest",
+   "body": "Inference optimisation, distributed infrastructure and reliability beyond model training.",
+   "public": true,
+   "id": "research-deploying-and-optimising-intelligent-systems"
+  }
+ ]
+}

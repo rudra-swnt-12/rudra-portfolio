@@ -1,0 +1,265 @@
+{
+ "schema_version": "1.0",
+ "server": "rudra",
+ "read_only": true,
+ "tools": [
+  {
+   "name": "explain_capability",
+   "category": "Evidence",
+   "description": "Evidence, reasoning rule and limits for one capability or technology.",
+   "arguments": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": null
+    }
+   ],
+   "example": {
+    "name": "event-driven architecture"
+   }
+  },
+  {
+   "name": "find_project_evidence",
+   "category": "Evidence",
+   "description": "Evidence behind each capability or technology named in a short requirement.",
+   "arguments": [
+    {
+     "name": "requirement",
+     "type": "string",
+     "required": true,
+     "description": null
+    }
+   ],
+   "example": {
+    "requirement": "experience with vector databases"
+   }
+  },
+  {
+   "name": "get_capabilities",
+   "category": "Evidence",
+   "description": "Capabilities with how well each is evidenced.",
+   "arguments": [
+    {
+     "name": "classification",
+     "type": "string",
+     "required": false,
+     "description": "direct_evidence, inferred, transferable, self_reported, exploring, not_established"
+    }
+   ],
+   "example": {
+    "classification": "direct_evidence"
+   }
+  },
+  {
+   "name": "query_knowledge_graph",
+   "category": "Evidence",
+   "description": "Neighbours of one node. A constrained lookup, not a query language.",
+   "arguments": [
+    {
+     "name": "node",
+     "type": "string",
+     "required": true,
+     "description": "Node id (project:prism) or label"
+    },
+    {
+     "name": "relation",
+     "type": "string",
+     "required": false,
+     "description": null
+    },
+    {
+     "name": "limit",
+     "type": "integer",
+     "required": false,
+     "description": null
+    }
+   ],
+   "example": {
+    "node": "project:prism",
+    "limit": 10
+   }
+  },
+  {
+   "name": "evaluate_job_description",
+   "category": "Job matching",
+   "description": "Assess each requirement in a job description against the portfolio's evidence.",
+   "arguments": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": null
+    }
+   ],
+   "example": {
+    "text": "Requirements:\n- Python\n- Kafka\n- Kubernetes"
+   }
+  },
+  {
+   "name": "identify_skill_gaps",
+   "category": "Job matching",
+   "description": "Requirements in a job description that the portfolio does not establish.",
+   "arguments": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": null
+    }
+   ],
+   "example": {
+    "text": "Requirements:\n- Python\n- Kubernetes\n- Terraform"
+   }
+  },
+  {
+   "name": "get_design_portfolio",
+   "category": "Profile",
+   "description": "Published design pieces.",
+   "arguments": [],
+   "example": {}
+  },
+  {
+   "name": "get_experience",
+   "category": "Profile",
+   "description": "Public experience and leadership.",
+   "arguments": [],
+   "example": {}
+  },
+  {
+   "name": "get_profile",
+   "category": "Profile",
+   "description": "Public professional summary and contact links.",
+   "arguments": [],
+   "example": {}
+  },
+  {
+   "name": "get_research_context",
+   "category": "Profile",
+   "description": "Public research and learning interests.",
+   "arguments": [],
+   "example": {}
+  },
+  {
+   "name": "find_related_projects",
+   "category": "Projects",
+   "description": "Projects that are linked to this one, or share evidenced capabilities with it.",
+   "arguments": [
+    {
+     "name": "slug",
+     "type": "string",
+     "required": true,
+     "description": null
+    }
+   ],
+   "example": {
+    "slug": "prism"
+   }
+  },
+  {
+   "name": "get_project",
+   "category": "Projects",
+   "description": "One project with its limits and reviewed evidence.",
+   "arguments": [
+    {
+     "name": "slug",
+     "type": "string",
+     "required": true,
+     "description": null
+    }
+   ],
+   "example": {
+    "slug": "prism"
+   }
+  },
+  {
+   "name": "list_projects",
+   "category": "Projects",
+   "description": "List public projects, optionally filtered by tier or declared technology.",
+   "arguments": [
+    {
+     "name": "tier",
+     "type": "string",
+     "required": false,
+     "description": "featured, lineage, more or archive"
+    },
+    {
+     "name": "technology",
+     "type": "string",
+     "required": false,
+     "description": null
+    },
+    {
+     "name": "limit",
+     "type": "integer",
+     "required": false,
+     "description": null
+    }
+   ],
+   "example": {
+    "tier": "featured",
+    "limit": 5
+   }
+  },
+  {
+   "name": "search_projects",
+   "category": "Projects",
+   "description": "Find projects by capability or technology named in free text.",
+   "arguments": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": null
+    },
+    {
+     "name": "limit",
+     "type": "integer",
+     "required": false,
+     "description": null
+    }
+   ],
+   "example": {
+    "query": "event streaming and model serving"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "uri": "rudra://capabilities",
+   "description": "All capabilities, grouped by evidence class."
+  },
+  {
+   "uri": "rudra://evidence",
+   "description": "Every evidence record with its review status."
+  },
+  {
+   "uri": "rudra://ontology",
+   "description": "The evidence classes, the capability tree and the inference rules."
+  },
+  {
+   "uri": "rudra://profile",
+   "description": "Public summary and contact links."
+  },
+  {
+   "uri": "rudra://projects",
+   "description": "Every public project with its tier and status."
+  },
+  {
+   "uri": "rudra://projects/{slug}",
+   "description": "One project with its limits and reviewed evidence."
+  },
+  {
+   "uri": "rudra://research",
+   "description": "What is being studied right now."
+  },
+  {
+   "uri": "rudra://skills",
+   "description": "Each listed skill with how well it is evidenced."
+  }
+ ],
+ "transports": [
+  "stdio",
+  "streamable-http"
+ ]
+}

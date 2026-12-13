@@ -1,0 +1,3511 @@
+{
+ "schema_version": "1.0",
+ "node_types": [
+  "person",
+  "project",
+  "technology",
+  "capability",
+  "evidence",
+  "experience",
+  "research",
+  "design",
+  "repository"
+ ],
+ "edge_types": {
+  "developed": "Person developed Project",
+  "participatedIn": "Person participatedIn Experience",
+  "explores": "Person explores Research",
+  "created": "Person created DesignArtifact",
+  "uses": "Project uses Technology (basis: evidenced or declared)",
+  "demonstrates": "Project or Experience demonstrates Capability (basis: evidenced, inferred or self_reported)",
+  "hasEvidence": "Project hasEvidence Evidence",
+  "supportedBy": "Capability or Technology supportedBy Evidence",
+  "originatesFrom": "Evidence originatesFrom Repository",
+  "relatedTo": "Entities that are related (projects, capabilities, technologies)",
+  "specializes": "Capability specializes Capability",
+  "belongsTo": "Technology belongsTo Domain",
+  "investigates": "Research investigates Capability"
+ },
+ "nodes": [
+  {
+   "id": "person:self",
+   "type": "person",
+   "label": "Rudra Sawant",
+   "summary": "Electronics and Telecommunication student in Mumbai. I headed graphic design for my college Robotics Club and I'm leading the LOOP 2.0 hackathon."
+  },
+  {
+   "id": "project:churn",
+   "type": "project",
+   "label": "Customer Churn Predictor",
+   "summary": "Customer churn prediction project.",
+   "tier": "archive",
+   "slug": "churn"
+  },
+  {
+   "id": "project:crop-disease",
+   "type": "project",
+   "label": "Crop Disease Prediction",
+   "summary": "Agricultural machine learning project.",
+   "tier": "archive",
+   "slug": "crop-disease"
+  },
+  {
+   "id": "project:forest",
+   "type": "project",
+   "label": "Algerian Forest Model",
+   "summary": "Machine learning project on forest data.",
+   "tier": "archive",
+   "slug": "forest"
+  },
+  {
+   "id": "project:fr-ai",
+   "type": "project",
+   "label": "Fr AI",
+   "summary": "A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.",
+   "tier": "more",
+   "status": "Experimental",
+   "slug": "fr-ai"
+  },
+  {
+   "id": "project:generative-data-studio",
+   "type": "project",
+   "label": "Generative Data Studio",
+   "summary": "Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.",
+   "tier": "more",
+   "status": "Prototype",
+   "slug": "generative-data-studio"
+  },
+  {
+   "id": "project:ghost-cli",
+   "type": "project",
+   "label": "Ghost CLI",
+   "summary": "A command-line tool that watches a command, diagnoses its crash, has three model roles debate a patch and shows you the diff before applying it.",
+   "tier": "featured",
+   "status": "Prototype, needs model updates to run",
+   "slug": "ghost-cli"
+  },
+  {
+   "id": "project:glassbox",
+   "type": "project",
+   "label": "GlassBox",
+   "summary": "A small Apple MLX experiment that extracts a direction from a model's activations and adds it back during generation without changing the weights.",
+   "tier": "featured",
+   "status": "Experimental",
+   "slug": "glassbox"
+  },
+  {
+   "id": "project:llm-court",
+   "type": "project",
+   "label": "LLM Court",
+   "summary": "A LangGraph loop in which one model writes code, another attacks it and a judge can send it back, up to three times.",
+   "tier": "lineage",
+   "status": "Prototype",
+   "slug": "llm-court"
+  },
+  {
+   "id": "project:llm-quantization-benchmark",
+   "type": "project",
+   "label": "LLM Quantization Benchmark",
+   "summary": "A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B, meant to run on an NVIDIA GPU.",
+   "tier": "more",
+   "status": "Experiment",
+   "slug": "llm-quantization-benchmark"
+  },
+  {
+   "id": "project:misc",
+   "type": "project",
+   "label": "Small games",
+   "summary": "Snake, Pong and a turtle race in Python.",
+   "tier": "archive",
+   "slug": "misc"
+  },
+  {
+   "id": "project:orbit",
+   "type": "project",
+   "label": "Orbit",
+   "summary": "A collaboration and project management app with chat, tasks and AI summaries.",
+   "tier": "more",
+   "status": "Prototype",
+   "slug": "orbit"
+  },
+  {
+   "id": "project:orion",
+   "type": "project",
+   "label": "Orion",
+   "summary": "An agent that turns an alert into hypotheses, tests them with Prometheus and Loki queries over MCP and writes a conclusion.",
+   "tier": "lineage",
+   "status": "Prototype on simulated infrastructure",
+   "slug": "orion"
+  },
+  {
+   "id": "project:prism",
+   "type": "project",
+   "label": "Prism",
+   "summary": "A pipeline that streams video frames through Kafka, runs YOLOv8 on Triton and stores vectors in Milvus so you can search with an image.",
+   "tier": "featured",
+   "status": "Prototype",
+   "slug": "prism"
+  },
+  {
+   "id": "project:python-course",
+   "type": "project",
+   "label": "Python Course 101",
+   "summary": "Beginner Python learning material.",
+   "tier": "archive",
+   "slug": "python-course"
+  },
+  {
+   "id": "project:soil-ph-vit",
+   "type": "project",
+   "label": "Soil-pH-ViT",
+   "summary": "Vision Transformer regression trained on synthetic imagery with random labels. It is not validated on real soil.",
+   "tier": "more",
+   "status": "Proof of concept",
+   "slug": "soil-ph-vit"
+  },
+  {
+   "id": "project:student-performance",
+   "type": "project",
+   "label": "Student Performance Indicator",
+   "summary": "Student score prediction project.",
+   "tier": "archive",
+   "slug": "student-performance"
+  },
+  {
+   "id": "project:volo",
+   "type": "project",
+   "label": "VOLO",
+   "summary": "YOLOv8 object detection and instance segmentation scripts.",
+   "tier": "more",
+   "status": "Demonstration",
+   "slug": "volo"
+  },
+  {
+   "id": "project:waf",
+   "type": "project",
+   "label": "WAF Model",
+   "summary": "Web application firewall machine learning experiment.",
+   "tier": "archive",
+   "slug": "waf"
+  },
+  {
+   "id": "project:xsx",
+   "type": "project",
+   "label": "XSX",
+   "summary": "A loop where a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds. Syntax is judged by a model, not a compiler.",
+   "tier": "more",
+   "status": "Experimental",
+   "slug": "xsx"
+  },
+  {
+   "id": "tech:adobe-illustrator",
+   "type": "technology",
+   "label": "Adobe Illustrator",
+   "kind": "design-tool",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:apache-kafka",
+   "type": "technology",
+   "label": "Apache Kafka",
+   "kind": "platform",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:apple-mlx",
+   "type": "technology",
+   "label": "MLX",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:bash",
+   "type": "technology",
+   "label": "Bash",
+   "kind": "language",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:bitsandbytes",
+   "type": "technology",
+   "label": "bitsandbytes",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:blip",
+   "type": "technology",
+   "label": "BLIP",
+   "kind": "model",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:c-language",
+   "type": "technology",
+   "label": "C",
+   "kind": "language",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:c-plus-plus",
+   "type": "technology",
+   "label": "C++",
+   "kind": "language",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:canva",
+   "type": "technology",
+   "label": "Canva",
+   "kind": "design-tool",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:chainlit",
+   "type": "technology",
+   "label": "Chainlit",
+   "kind": "framework",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:ctgan",
+   "type": "technology",
+   "label": "CTGAN",
+   "kind": "model",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:docker",
+   "type": "technology",
+   "label": "Docker",
+   "kind": "tool",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:docker-compose",
+   "type": "technology",
+   "label": "Docker Compose",
+   "kind": "tool",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:fastapi",
+   "type": "technology",
+   "label": "FastAPI",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:fastmcp",
+   "type": "technology",
+   "label": "FastMCP",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:figma",
+   "type": "technology",
+   "label": "Figma",
+   "kind": "design-tool",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:framer-motion",
+   "type": "technology",
+   "label": "Framer Motion",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:gitpython",
+   "type": "technology",
+   "label": "GitPython",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:grafana",
+   "type": "technology",
+   "label": "Grafana",
+   "kind": "tool",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:groq",
+   "type": "technology",
+   "label": "Groq",
+   "kind": "service",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:javascript",
+   "type": "technology",
+   "label": "JavaScript",
+   "kind": "language",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:keras",
+   "type": "technology",
+   "label": "Keras",
+   "kind": "framework",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:langchain",
+   "type": "technology",
+   "label": "LangChain",
+   "kind": "framework",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:langgraph",
+   "type": "technology",
+   "label": "LangGraph",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:llamaindex",
+   "type": "technology",
+   "label": "LlamaIndex",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:loki",
+   "type": "technology",
+   "label": "Loki",
+   "kind": "tool",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:matplotlib",
+   "type": "technology",
+   "label": "Matplotlib",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:milvus",
+   "type": "technology",
+   "label": "Milvus",
+   "kind": "database",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:next-js",
+   "type": "technology",
+   "label": "Next.js",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:numpy",
+   "type": "technology",
+   "label": "NumPy",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:nvidia-triton",
+   "type": "technology",
+   "label": "NVIDIA Triton",
+   "kind": "platform",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:ollama",
+   "type": "technology",
+   "label": "Ollama",
+   "kind": "tool",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:onnx",
+   "type": "technology",
+   "label": "ONNX",
+   "kind": "format",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:opencv",
+   "type": "technology",
+   "label": "OpenCV",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:pandas",
+   "type": "technology",
+   "label": "Pandas",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:pgvector",
+   "type": "technology",
+   "label": "pgvector",
+   "kind": "database",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:plotly",
+   "type": "technology",
+   "label": "Plotly",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:postgresql",
+   "type": "technology",
+   "label": "PostgreSQL",
+   "kind": "database",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:prometheus",
+   "type": "technology",
+   "label": "Prometheus",
+   "kind": "tool",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:pynvml",
+   "type": "technology",
+   "label": "pynvml",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:python",
+   "type": "technology",
+   "label": "Python",
+   "kind": "language",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:pytorch",
+   "type": "technology",
+   "label": "PyTorch",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:qwen",
+   "type": "technology",
+   "label": "Qwen2.5-1.5B-Instruct",
+   "kind": "model",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:react",
+   "type": "technology",
+   "label": "React",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:rich",
+   "type": "technology",
+   "label": "Rich",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:scikit-learn",
+   "type": "technology",
+   "label": "scikit-learn",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:sdv",
+   "type": "technology",
+   "label": "SDV",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:supabase",
+   "type": "technology",
+   "label": "Supabase",
+   "kind": "service",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:tailwind-css",
+   "type": "technology",
+   "label": "Tailwind CSS",
+   "kind": "framework",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:tensorflow",
+   "type": "technology",
+   "label": "TensorFlow",
+   "kind": "framework",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:transformers",
+   "type": "technology",
+   "label": "Transformers",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:tree-of-thoughts",
+   "type": "technology",
+   "label": "Tree of Thoughts",
+   "kind": "technique",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:typer",
+   "type": "technology",
+   "label": "Typer",
+   "kind": "library",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:typescript",
+   "type": "technology",
+   "label": "TypeScript",
+   "kind": "language",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:ultralytics",
+   "type": "technology",
+   "label": "Ultralytics",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:vision-transformers",
+   "type": "technology",
+   "label": "Vision Transformers",
+   "kind": "model",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:websockets",
+   "type": "technology",
+   "label": "WebSockets",
+   "kind": "protocol",
+   "classification": "self_reported"
+  },
+  {
+   "id": "tech:ydata-profiling",
+   "type": "technology",
+   "label": "ydata-profiling",
+   "kind": "library",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "tech:yolo",
+   "type": "technology",
+   "label": "YOLO",
+   "kind": "model",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:agentic-systems",
+   "type": "capability",
+   "label": "Agentic systems",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:ai-infrastructure",
+   "type": "capability",
+   "label": "AI infrastructure",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:api-development",
+   "type": "capability",
+   "label": "API development",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:artificial-intelligence",
+   "type": "capability",
+   "label": "Artificial intelligence",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:computer-vision",
+   "type": "capability",
+   "label": "Computer vision",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:containerization",
+   "type": "capability",
+   "label": "Containerisation",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:creative-technology",
+   "type": "capability",
+   "label": "Creative technology",
+   "classification": "not_established"
+  },
+  {
+   "id": "cap:data-analysis",
+   "type": "capability",
+   "label": "Data analysis",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:data-science",
+   "type": "capability",
+   "label": "Data science",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:deep-learning",
+   "type": "capability",
+   "label": "Deep learning",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:developer-tooling",
+   "type": "capability",
+   "label": "Developer tooling",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:distributed-inference",
+   "type": "capability",
+   "label": "Distributed ML infrastructure",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:event-branding",
+   "type": "capability",
+   "label": "Event branding",
+   "classification": "not_established"
+  },
+  {
+   "id": "cap:event-driven-systems",
+   "type": "capability",
+   "label": "Event-driven systems",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:event-organisation",
+   "type": "capability",
+   "label": "Event organisation",
+   "classification": "self_reported"
+  },
+  {
+   "id": "cap:frontend-development",
+   "type": "capability",
+   "label": "Frontend development",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:full-stack-development",
+   "type": "capability",
+   "label": "Full-stack development",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:graphic-design",
+   "type": "capability",
+   "label": "Graphic design",
+   "classification": "self_reported"
+  },
+  {
+   "id": "cap:inference-optimization",
+   "type": "capability",
+   "label": "Inference optimisation",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:interface-design",
+   "type": "capability",
+   "label": "Interface design",
+   "classification": "not_established"
+  },
+  {
+   "id": "cap:knowledge-graphs",
+   "type": "capability",
+   "label": "Knowledge graphs and ontologies",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:large-language-models",
+   "type": "capability",
+   "label": "Large language models",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:leadership-and-organising",
+   "type": "capability",
+   "label": "Leadership and organising",
+   "classification": "self_reported"
+  },
+  {
+   "id": "cap:llm-as-a-judge",
+   "type": "capability",
+   "label": "LLM-as-a-judge",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:machine-learning",
+   "type": "capability",
+   "label": "Machine learning",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:mlops",
+   "type": "capability",
+   "label": "MLOps",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:model-context-protocol",
+   "type": "capability",
+   "label": "Model Context Protocol",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:model-interpretability",
+   "type": "capability",
+   "label": "Model interpretability",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:model-quantization",
+   "type": "capability",
+   "label": "Model quantisation",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:model-serving",
+   "type": "capability",
+   "label": "Model serving",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:multi-agent-systems",
+   "type": "capability",
+   "label": "Multi-agent systems",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:natural-language-processing",
+   "type": "capability",
+   "label": "Natural language processing",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:observability",
+   "type": "capability",
+   "label": "Observability",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:real-time-communication",
+   "type": "capability",
+   "label": "Real-time communication",
+   "classification": "not_established"
+  },
+  {
+   "id": "cap:retrieval-augmented-generation",
+   "type": "capability",
+   "label": "Retrieval-augmented generation",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:robotics",
+   "type": "capability",
+   "label": "Robotics",
+   "classification": "self_reported"
+  },
+  {
+   "id": "cap:software-engineering",
+   "type": "capability",
+   "label": "Software engineering",
+   "classification": "transferable"
+  },
+  {
+   "id": "cap:synthetic-data",
+   "type": "capability",
+   "label": "Synthetic data",
+   "classification": "direct_evidence"
+  },
+  {
+   "id": "cap:system-architecture",
+   "type": "capability",
+   "label": "System architecture",
+   "classification": "not_established"
+  },
+  {
+   "id": "cap:vector-retrieval",
+   "type": "capability",
+   "label": "Vector retrieval",
+   "classification": "inferred"
+  },
+  {
+   "id": "cap:visual-communication",
+   "type": "capability",
+   "label": "Visual communication",
+   "classification": "self_reported"
+  },
+  {
+   "id": "evidence:ev-churn-description",
+   "type": "evidence",
+   "label": "Customer churn prediction project.",
+   "status": "pending_review",
+   "evidence_type": "repository_description",
+   "summary": "Customer churn prediction project."
+  },
+  {
+   "id": "evidence:ev-crop-disease-description",
+   "type": "evidence",
+   "label": "Agricultural machine learning project.",
+   "status": "pending_review",
+   "evidence_type": "repository_description",
+   "summary": "Agricultural machine learning project."
+  },
+  {
+   "id": "evidence:ev-exp-eyantra",
+   "type": "evidence",
+   "label": "Competed in a multi-robot exploration challenge with three holonomic robots.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Competed in a multi-robot exploration challenge with three holonomic robots.",
+   "limitations": [
+    "Stage 1 is the furthest stage completed."
+   ]
+  },
+  {
+   "id": "evidence:ev-exp-loop",
+   "type": "evidence",
+   "label": "Helped organise and coordinate an event with approximately 200 participants.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Helped organise and coordinate an event with approximately 200 participants."
+  },
+  {
+   "id": "evidence:ev-exp-loop2",
+   "type": "evidence",
+   "label": "Leading the technical, social media, event management and sponsorship teams.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Leading the technical, social media, event management and sponsorship teams.",
+   "limitations": [
+    "The event has not taken place yet."
+   ]
+  },
+  {
+   "id": "evidence:ev-exp-robomania",
+   "type": "evidence",
+   "label": "Helped organise an event that featured three competitions.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Helped organise an event that featured three competitions."
+  },
+  {
+   "id": "evidence:ev-exp-robotics-design",
+   "type": "evidence",
+   "label": "Led the club's graphic design work, including visual communication and digital presence.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Led the club's graphic design work, including visual communication and digital presence.",
+   "limitations": [
+    "No design artefacts are published on this site yet."
+   ]
+  },
+  {
+   "id": "evidence:ev-exp-robotics-programming",
+   "type": "evidence",
+   "label": "Worked on the technical side of the club's robotics activities.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Worked on the technical side of the club's robotics activities.",
+   "limitations": [
+    "Individual contributions are not itemised."
+   ]
+  },
+  {
+   "id": "evidence:ev-exp-robowars",
+   "type": "evidence",
+   "label": "Took part in competitive robotics.",
+   "status": "self_reported",
+   "evidence_type": "documentation",
+   "summary": "Took part in competitive robotics."
+  },
+  {
+   "id": "evidence:ev-exploring-data-structures-and-algorithms-in-c",
+   "type": "evidence",
+   "label": "Learning: Building deeper algorithmic understanding.",
+   "status": "exploring",
+   "evidence_type": "documentation",
+   "summary": "Learning: Building deeper algorithmic understanding."
+  },
+  {
+   "id": "evidence:ev-exploring-deploying-and-optimising-intelligent-systems",
+   "type": "evidence",
+   "label": "Future interest: Inference optimisation, distributed infrastructure and reliability beyond",
+   "status": "exploring",
+   "evidence_type": "documentation",
+   "summary": "Future interest: Inference optimisation, distributed infrastructure and reliability beyond model training."
+  },
+  {
+   "id": "evidence:ev-forest-description",
+   "type": "evidence",
+   "label": "Machine learning project on forest data.",
+   "status": "pending_review",
+   "evidence_type": "repository_description",
+   "summary": "Machine learning project on forest data."
+  },
+  {
+   "id": "evidence:ev-fr-ai",
+   "type": "evidence",
+   "label": "A webcam assistant that describes the scene and uses a local Ollama model to suggest help,",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.",
+   "limitations": [
+    "Experimental."
+   ]
+  },
+  {
+   "id": "evidence:ev-generative-data-studio",
+   "type": "evidence",
+   "label": "Tools for imputing, synthesising and profiling tabular data, with a model-written quality ",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.",
+   "limitations": [
+    "The quality review is written by a model. It is not a statistical validation."
+   ]
+  },
+  {
+   "id": "evidence:ev-ghost-cli-approval",
+   "type": "evidence",
+   "label": "Shows a diff, asks for confirmation, backs up the file and supports rollback.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Shows a diff, asks for confirmation, backs up the file and supports rollback."
+  },
+  {
+   "id": "evidence:ev-ghost-cli-debate",
+   "type": "evidence",
+   "label": "Runs one round of defence, prosecution and verdict against a written set of repair rules.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Runs one round of defence, prosecution and verdict against a written set of repair rules.",
+   "limitations": [
+    "The debate is a single round.",
+    "Line-level blame is not implemented yet."
+   ]
+  },
+  {
+   "id": "evidence:ev-ghost-cli-language",
+   "type": "evidence",
+   "label": "The tool is implemented in Python.",
+   "status": "reviewed",
+   "evidence_type": "repository_metadata",
+   "summary": "The tool is implemented in Python."
+  },
+  {
+   "id": "evidence:ev-ghost-cli-model-diagnosis",
+   "type": "evidence",
+   "label": "Asks a model for a root cause, suspect file and line, using Groq models.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Asks a model for a root cause, suspect file and line, using Groq models.",
+   "limitations": [
+    "The code names some Groq models that have since been retired",
+    "so it needs updating before it will run."
+   ]
+  },
+  {
+   "id": "evidence:ev-ghost-cli-wrapper",
+   "type": "evidence",
+   "label": "Wraps a command and captures its error output when it fails, or reads a log file.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Wraps a command and captures its error output when it fails, or reads a log file.",
+   "limitations": [
+    "Patched code is not executed or tested before you apply it."
+   ]
+  },
+  {
+   "id": "evidence:ev-glassbox-activations",
+   "type": "evidence",
+   "label": "Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.",
+   "limitations": [
+    "A single small model and a single layer."
+   ]
+  },
+  {
+   "id": "evidence:ev-glassbox-language",
+   "type": "evidence",
+   "label": "The experiment is implemented in Python.",
+   "status": "reviewed",
+   "evidence_type": "repository_metadata",
+   "summary": "The experiment is implemented in Python."
+  },
+  {
+   "id": "evidence:ev-glassbox-vector",
+   "type": "evidence",
+   "label": "A steering vector is built from eight pairs of true and false statements.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A steering vector is built from eight pairs of true and false statements.",
+   "limitations": [
+    "Eight pairs is a very small probe set.",
+    "There is no quantitative evaluation."
+   ]
+  },
+  {
+   "id": "evidence:ev-glassbox-wrapper",
+   "type": "evidence",
+   "label": "A wrapper layer adds the vector, scaled by a configurable coefficient, during generation.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A wrapper layer adds the vector, scaled by a configurable coefficient, during generation.",
+   "limitations": [
+    "Steering does not guarantee truthfulness or factual correctness."
+   ]
+  },
+  {
+   "id": "evidence:ev-llm-court-graph",
+   "type": "evidence",
+   "label": "A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.",
+   "limitations": [
+    "The judge is a model. A pass is not proof that the code is correct."
+   ]
+  },
+  {
+   "id": "evidence:ev-llm-court-language",
+   "type": "evidence",
+   "label": "The system is implemented in Python.",
+   "status": "reviewed",
+   "evidence_type": "repository_metadata",
+   "summary": "The system is implemented in Python."
+  },
+  {
+   "id": "evidence:ev-llm-court-pgvector",
+   "type": "evidence",
+   "label": "Code for retrieving similar past cases from PostgreSQL with pgvector.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Code for retrieving similar past cases from PostgreSQL with pgvector.",
+   "limitations": [
+    "The retrieval node is defined but the current graph never routes to it",
+    "so it does not run. It is therefore not counted as evidence for pgvector or PostgreSQL."
+   ]
+  },
+  {
+   "id": "evidence:ev-llm-court-vision",
+   "type": "evidence",
+   "label": "An optional investigator step reads a screenshot with a vision model.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "An optional investigator step reads a screenshot with a vision model.",
+   "limitations": [
+    "Some configured Groq models have since been retired."
+   ]
+  },
+  {
+   "id": "evidence:ev-orbit-description",
+   "type": "evidence",
+   "label": "A collaboration and project management app with chat, tasks and AI summaries.",
+   "status": "pending_review",
+   "evidence_type": "repository_description",
+   "summary": "A collaboration and project management app with chat, tasks and AI summaries."
+  },
+  {
+   "id": "evidence:ev-orion-language",
+   "type": "evidence",
+   "label": "The agent is implemented in Python.",
+   "status": "reviewed",
+   "evidence_type": "repository_metadata",
+   "summary": "The agent is implemented in Python."
+  },
+  {
+   "id": "evidence:ev-orion-mcp",
+   "type": "evidence",
+   "label": "MCP servers for Prometheus and Loki, with tool calls run in parallel.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "MCP servers for Prometheus and Loki, with tool calls run in parallel.",
+   "limitations": [
+    "It runs against a simulated system and is not production incident-management experience.",
+    "Root-cause accuracy has not been evaluated."
+   ]
+  },
+  {
+   "id": "evidence:ev-orion-pipeline",
+   "type": "evidence",
+   "label": "A three-step LangGraph pipeline of expand, evaluate and synthesise.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A three-step LangGraph pipeline of expand, evaluate and synthesise."
+  },
+  {
+   "id": "evidence:ev-orion-retrieval",
+   "type": "evidence",
+   "label": "Retrieval over a small knowledge base of runbooks and postmortems with LlamaIndex.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Retrieval over a small knowledge base of runbooks and postmortems with LlamaIndex.",
+   "limitations": [
+    "The knowledge base is small."
+   ]
+  },
+  {
+   "id": "evidence:ev-orion-sandbox",
+   "type": "evidence",
+   "label": "A Docker Compose sandbox with a fake application.",
+   "status": "reviewed",
+   "evidence_type": "configuration",
+   "summary": "A Docker Compose sandbox with a fake application."
+  },
+  {
+   "id": "evidence:ev-portfolio-backend",
+   "type": "evidence",
+   "label": "The chat backend is a FastAPI service with streaming responses, retrieval over the content",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests.",
+   "limitations": [
+    "Not yet checked against a live model API."
+   ]
+  },
+  {
+   "id": "evidence:ev-portfolio-frontend",
+   "type": "evidence",
+   "label": "The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated ",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+  },
+  {
+   "id": "evidence:ev-portfolio-rudra-mcp",
+   "type": "evidence",
+   "label": "A typed knowledge graph of this portfolio is generated from the content files, with an exp",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A typed knowledge graph of this portfolio is generated from the content files, with an explainable rule engine and a read-only MCP server, covered by tests.",
+   "limitations": [
+    "One person's portfolio only. It has not been used with other data.",
+    "Tested with the official MCP Python SDK client only."
+   ]
+  },
+  {
+   "id": "evidence:ev-prism-consumer",
+   "type": "evidence",
+   "label": "A consumer runs each frame through YOLOv8 on Triton Inference Server.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A consumer runs each frame through YOLOv8 on Triton Inference Server.",
+   "limitations": [
+    "A pretrained detector is used. No detector was trained here."
+   ]
+  },
+  {
+   "id": "evidence:ev-prism-language",
+   "type": "evidence",
+   "label": "The pipeline is implemented in Python.",
+   "status": "reviewed",
+   "evidence_type": "repository_metadata",
+   "summary": "The pipeline is implemented in Python."
+  },
+  {
+   "id": "evidence:ev-prism-milvus",
+   "type": "evidence",
+   "label": "The first 8,400 values of the flattened detector output are stored as the frame's vector i",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "The first 8,400 values of the flattened detector output are stored as the frame's vector in Milvus (IVF_FLAT index, L2 distance).",
+   "limitations": [
+    "The vector is a slice of raw detector output",
+    "not a trained image embedding.",
+    "Match quality is unmeasured."
+   ]
+  },
+  {
+   "id": "evidence:ev-prism-onnx",
+   "type": "evidence",
+   "label": "The YOLOv8 model is exported to ONNX, which needed an opset compatibility change.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "The YOLOv8 model is exported to ONNX, which needed an opset compatibility change."
+  },
+  {
+   "id": "evidence:ev-prism-producer",
+   "type": "evidence",
+   "label": "A producer reads a video source with OpenCV, limits it to 10 frames per second and sends J",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka."
+  },
+  {
+   "id": "evidence:ev-prism-search",
+   "type": "evidence",
+   "label": "A FastAPI endpoint accepts a query image and returns the closest stored frames.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A FastAPI endpoint accepts a query image and returns the closest stored frames.",
+   "limitations": [
+    "Search is by image only.",
+    "Returned timestamps record when a frame was ingested",
+    "not its position in the video."
+   ]
+  },
+  {
+   "id": "evidence:ev-quantization-benchmark",
+   "type": "evidence",
+   "label": "A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B.",
+   "limitations": [
+    "It is written to run on an NVIDIA GPU.",
+    "Measured results are not reported on this site."
+   ]
+  },
+  {
+   "id": "evidence:ev-soil-ph-vit",
+   "type": "evidence",
+   "label": "Vision Transformer regression trained on synthetic imagery.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "Vision Transformer regression trained on synthetic imagery.",
+   "limitations": [
+    "The labels are random and the imagery is synthetic.",
+    "It is not validated on real soil."
+   ]
+  },
+  {
+   "id": "evidence:ev-student-performance-description",
+   "type": "evidence",
+   "label": "Student score prediction project.",
+   "status": "pending_review",
+   "evidence_type": "repository_description",
+   "summary": "Student score prediction project."
+  },
+  {
+   "id": "evidence:ev-volo",
+   "type": "evidence",
+   "label": "YOLOv8 object detection and instance segmentation scripts.",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "YOLOv8 object detection and instance segmentation scripts.",
+   "limitations": [
+    "Demonstration scripts."
+   ]
+  },
+  {
+   "id": "evidence:ev-waf-description",
+   "type": "evidence",
+   "label": "Web application firewall machine learning experiment.",
+   "status": "pending_review",
+   "evidence_type": "repository_description",
+   "summary": "Web application firewall machine learning experiment."
+  },
+  {
+   "id": "evidence:ev-xsx",
+   "type": "evidence",
+   "label": "A loop in which a model writes a solution, a judge model scores it and an optimiser rewrit",
+   "status": "reviewed",
+   "evidence_type": "source_code",
+   "summary": "A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.",
+   "limitations": [
+    "Syntax is judged by a model",
+    "not a compiler."
+   ]
+  },
+  {
+   "id": "experience:exp-college-robotics-club-head-of-graphic-designing",
+   "type": "experience",
+   "label": "College Robotics Club (Head of Graphic Designing)",
+   "summary": "Led the club's graphic design work, including visual communication and digital presence."
+  },
+  {
+   "id": "experience:exp-college-robotics-club-programming-team-member",
+   "type": "experience",
+   "label": "College Robotics Club (Programming Team member)",
+   "summary": "Worked on the technical side of the club's robotics activities."
+  },
+  {
+   "id": "experience:exp-e-yantra-robotics-competition-iit-bombay-competitor-theme-hola-the-explorer",
+   "type": "experience",
+   "label": "e-Yantra Robotics Competition, IIT Bombay (Competitor, theme \"Hola The Explorer\")",
+   "summary": "The theme is a multi-robot exploration challenge with three holonomic robots.",
+   "state": "Completed Stage 1"
+  },
+  {
+   "id": "experience:exp-loop-2-0-national-level-hackathon-main-lead",
+   "type": "experience",
+   "label": "LOOP 2.0, national-level hackathon (Main Lead)",
+   "summary": "Leading the technical, social media, event management and sponsorship teams.; Overseeing brochures, Unstop banners, problem statements and participant communication.",
+   "state": "Upcoming"
+  },
+  {
+   "id": "experience:exp-loop-national-level-hackathon-organiser",
+   "type": "experience",
+   "label": "LOOP, national-level hackathon (Organiser)",
+   "summary": "Helped organise and coordinate an event with approximately 200 participants.",
+   "state": "Completed"
+  },
+  {
+   "id": "experience:exp-robomania-national-level-robotics-event-organiser",
+   "type": "experience",
+   "label": "RoboMania, national-level robotics event (Organiser)",
+   "summary": "Helped organise an event that featured three competitions.",
+   "state": "Completed"
+  },
+  {
+   "id": "experience:exp-robowars-participant",
+   "type": "experience",
+   "label": "RoboWars (Participant)",
+   "summary": "Took part in competitive robotics."
+  },
+  {
+   "id": "research:research-data-structures-and-algorithms-in-c",
+   "type": "research",
+   "label": "Data structures and algorithms in C++",
+   "summary": "Building deeper algorithmic understanding.",
+   "stage": "Learning"
+  },
+  {
+   "id": "research:research-deploying-and-optimising-intelligent-systems",
+   "type": "research",
+   "label": "Deploying and optimising intelligent systems",
+   "summary": "Inference optimisation, distributed infrastructure and reliability beyond model training.",
+   "stage": "Future interest"
+  },
+  {
+   "id": "repo:churn",
+   "type": "repository",
+   "label": "rudra-swnt-12/Customer_Churn_Predictor",
+   "url": "https://github.com/rudra-swnt-12/Customer_Churn_Predictor"
+  },
+  {
+   "id": "repo:crop-disease",
+   "type": "repository",
+   "label": "rudra-swnt-12/Crop-DiseasePrediction-Model",
+   "url": "https://github.com/rudra-swnt-12/Crop-DiseasePrediction-Model"
+  },
+  {
+   "id": "repo:forest",
+   "type": "repository",
+   "label": "rudra-swnt-12/Algerian_Forest_Model",
+   "url": "https://github.com/rudra-swnt-12/Algerian_Forest_Model"
+  },
+  {
+   "id": "repo:fr-ai",
+   "type": "repository",
+   "label": "rudra-swnt-12/Fr_AI",
+   "url": "https://github.com/rudra-swnt-12/Fr_AI"
+  },
+  {
+   "id": "repo:generative-data-studio",
+   "type": "repository",
+   "label": "rudra-swnt-12/Generative_Data_Studio",
+   "url": "https://github.com/rudra-swnt-12/Generative_Data_Studio"
+  },
+  {
+   "id": "repo:ghost-cli",
+   "type": "repository",
+   "label": "rudra-swnt-12/ghost-cli",
+   "url": "https://github.com/rudra-swnt-12/ghost-cli"
+  },
+  {
+   "id": "repo:glassbox",
+   "type": "repository",
+   "label": "rudra-swnt-12/glassbox",
+   "url": "https://github.com/rudra-swnt-12/glassbox"
+  },
+  {
+   "id": "repo:llm-court",
+   "type": "repository",
+   "label": "rudra-swnt-12/llm_court",
+   "url": "https://github.com/rudra-swnt-12/llm_court"
+  },
+  {
+   "id": "repo:llm-quantization-benchmark",
+   "type": "repository",
+   "label": "rudra-swnt-12/llm-quantization-benchmark",
+   "url": "https://github.com/rudra-swnt-12/llm-quantization-benchmark"
+  },
+  {
+   "id": "repo:misc",
+   "type": "repository",
+   "label": "rudra-swnt-12/Misc_Projs-101",
+   "url": "https://github.com/rudra-swnt-12/Misc_Projs-101"
+  },
+  {
+   "id": "repo:orbit",
+   "type": "repository",
+   "label": "rudra-swnt-12/orbit",
+   "url": "https://github.com/rudra-swnt-12/orbit"
+  },
+  {
+   "id": "repo:orion",
+   "type": "repository",
+   "label": "rudra-swnt-12/orion",
+   "url": "https://github.com/rudra-swnt-12/orion"
+  },
+  {
+   "id": "repo:prism",
+   "type": "repository",
+   "label": "rudra-swnt-12/prism",
+   "url": "https://github.com/rudra-swnt-12/prism"
+  },
+  {
+   "id": "repo:python-course",
+   "type": "repository",
+   "label": "rudra-swnt-12/python_Course101",
+   "url": "https://github.com/rudra-swnt-12/python_Course101"
+  },
+  {
+   "id": "repo:soil-ph-vit",
+   "type": "repository",
+   "label": "rudra-swnt-12/Soil-pH-ViT",
+   "url": "https://github.com/rudra-swnt-12/Soil-pH-ViT"
+  },
+  {
+   "id": "repo:student-performance",
+   "type": "repository",
+   "label": "rudra-swnt-12/Student_performance_Indicator",
+   "url": "https://github.com/rudra-swnt-12/Student_performance_Indicator"
+  },
+  {
+   "id": "repo:volo",
+   "type": "repository",
+   "label": "rudra-swnt-12/VOLO",
+   "url": "https://github.com/rudra-swnt-12/VOLO"
+  },
+  {
+   "id": "repo:waf",
+   "type": "repository",
+   "label": "rudra-swnt-12/WAF_Model",
+   "url": "https://github.com/rudra-swnt-12/WAF_Model"
+  },
+  {
+   "id": "repo:xsx",
+   "type": "repository",
+   "label": "rudra-swnt-12/xsx",
+   "url": "https://github.com/rudra-swnt-12/xsx"
+  }
+ ],
+ "edges": [
+  {
+   "source": "tech:adobe-illustrator",
+   "target": "cap:graphic-design",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:apache-kafka",
+   "target": "cap:event-driven-systems",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:apple-mlx",
+   "target": "cap:deep-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:bitsandbytes",
+   "target": "cap:model-quantization",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:blip",
+   "target": "cap:computer-vision",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:canva",
+   "target": "cap:graphic-design",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:ctgan",
+   "target": "cap:synthetic-data",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:docker",
+   "target": "cap:containerization",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:docker-compose",
+   "target": "cap:containerization",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:fastapi",
+   "target": "cap:api-development",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:fastmcp",
+   "target": "cap:model-context-protocol",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:figma",
+   "target": "cap:graphic-design",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:figma",
+   "target": "cap:interface-design",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:framer-motion",
+   "target": "cap:frontend-development",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:gitpython",
+   "target": "cap:developer-tooling",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:grafana",
+   "target": "cap:observability",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:groq",
+   "target": "cap:large-language-models",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:keras",
+   "target": "cap:deep-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:langchain",
+   "target": "cap:agentic-systems",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:langchain",
+   "target": "cap:large-language-models",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:langgraph",
+   "target": "cap:agentic-systems",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:llamaindex",
+   "target": "cap:retrieval-augmented-generation",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:loki",
+   "target": "cap:observability",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:matplotlib",
+   "target": "cap:data-analysis",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:milvus",
+   "target": "cap:vector-retrieval",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:next-js",
+   "target": "cap:frontend-development",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:numpy",
+   "target": "cap:data-analysis",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:nvidia-triton",
+   "target": "cap:model-serving",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:ollama",
+   "target": "cap:large-language-models",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:onnx",
+   "target": "cap:model-serving",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:opencv",
+   "target": "cap:computer-vision",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:pandas",
+   "target": "cap:data-analysis",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:pgvector",
+   "target": "cap:vector-retrieval",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:plotly",
+   "target": "cap:data-analysis",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:prometheus",
+   "target": "cap:observability",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:pytorch",
+   "target": "cap:deep-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:qwen",
+   "target": "cap:large-language-models",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:react",
+   "target": "cap:frontend-development",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:rich",
+   "target": "cap:developer-tooling",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:scikit-learn",
+   "target": "cap:machine-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:sdv",
+   "target": "cap:synthetic-data",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:tailwind-css",
+   "target": "cap:frontend-development",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:tensorflow",
+   "target": "cap:deep-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:transformers",
+   "target": "cap:deep-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:transformers",
+   "target": "cap:natural-language-processing",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:tree-of-thoughts",
+   "target": "cap:agentic-systems",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:typer",
+   "target": "cap:developer-tooling",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:ultralytics",
+   "target": "cap:computer-vision",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:vision-transformers",
+   "target": "cap:computer-vision",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:vision-transformers",
+   "target": "cap:deep-learning",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:websockets",
+   "target": "cap:real-time-communication",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:ydata-profiling",
+   "target": "cap:data-analysis",
+   "type": "belongsTo"
+  },
+  {
+   "source": "tech:yolo",
+   "target": "cap:computer-vision",
+   "type": "belongsTo"
+  },
+  {
+   "source": "experience:exp-college-robotics-club-head-of-graphic-designing",
+   "target": "cap:graphic-design",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-college-robotics-club-head-of-graphic-designing",
+   "target": "cap:visual-communication",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-college-robotics-club-programming-team-member",
+   "target": "cap:robotics",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-e-yantra-robotics-competition-iit-bombay-competitor-theme-hola-the-explorer",
+   "target": "cap:robotics",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-loop-2-0-national-level-hackathon-main-lead",
+   "target": "cap:event-organisation",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-loop-2-0-national-level-hackathon-main-lead",
+   "target": "cap:leadership-and-organising",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-loop-national-level-hackathon-organiser",
+   "target": "cap:event-organisation",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-robomania-national-level-robotics-event-organiser",
+   "target": "cap:event-organisation",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "experience:exp-robowars-participant",
+   "target": "cap:robotics",
+   "type": "demonstrates",
+   "basis": "self_reported"
+  },
+  {
+   "source": "project:fr-ai",
+   "target": "cap:computer-vision",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "cap:data-analysis",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "cap:synthetic-data",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "cap:developer-tooling",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "cap:large-language-models",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "cap:llm-as-a-judge",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "cap:multi-agent-systems",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "cap:model-interpretability",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "cap:agentic-systems",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "cap:large-language-models",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "cap:llm-as-a-judge",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "cap:multi-agent-systems",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:llm-quantization-benchmark",
+   "target": "cap:model-quantization",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "cap:agentic-systems",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:orion",
+   "target": "cap:containerization",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "cap:model-context-protocol",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "cap:observability",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "cap:retrieval-augmented-generation",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:prism",
+   "target": "cap:api-development",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "cap:computer-vision",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "cap:event-driven-systems",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:prism",
+   "target": "cap:model-serving",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:prism",
+   "target": "cap:vector-retrieval",
+   "type": "demonstrates",
+   "basis": "inferred"
+  },
+  {
+   "source": "project:soil-ph-vit",
+   "target": "cap:deep-learning",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:volo",
+   "target": "cap:computer-vision",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:xsx",
+   "target": "cap:llm-as-a-judge",
+   "type": "demonstrates",
+   "basis": "evidenced"
+  },
+  {
+   "source": "person:self",
+   "target": "project:churn",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:crop-disease",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:forest",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:fr-ai",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:generative-data-studio",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:ghost-cli",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:glassbox",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:llm-court",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:llm-quantization-benchmark",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:misc",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:orbit",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:orion",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:prism",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:python-course",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:soil-ph-vit",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:student-performance",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:volo",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:waf",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "project:xsx",
+   "type": "developed"
+  },
+  {
+   "source": "person:self",
+   "target": "research:research-data-structures-and-algorithms-in-c",
+   "type": "explores"
+  },
+  {
+   "source": "person:self",
+   "target": "research:research-deploying-and-optimising-intelligent-systems",
+   "type": "explores"
+  },
+  {
+   "source": "project:churn",
+   "target": "evidence:ev-churn-description",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:crop-disease",
+   "target": "evidence:ev-crop-disease-description",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:forest",
+   "target": "evidence:ev-forest-description",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:fr-ai",
+   "target": "evidence:ev-fr-ai",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "evidence:ev-ghost-cli-approval",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "evidence:ev-ghost-cli-debate",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "evidence:ev-ghost-cli-language",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "evidence:ev-ghost-cli-model-diagnosis",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "evidence:ev-ghost-cli-wrapper",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "evidence:ev-glassbox-activations",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "evidence:ev-glassbox-language",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "evidence:ev-glassbox-vector",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "evidence:ev-glassbox-wrapper",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "evidence:ev-llm-court-graph",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "evidence:ev-llm-court-language",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "evidence:ev-llm-court-pgvector",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "evidence:ev-llm-court-vision",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:llm-quantization-benchmark",
+   "target": "evidence:ev-quantization-benchmark",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:orbit",
+   "target": "evidence:ev-orbit-description",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:orion",
+   "target": "evidence:ev-orion-language",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:orion",
+   "target": "evidence:ev-orion-mcp",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:orion",
+   "target": "evidence:ev-orion-pipeline",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:orion",
+   "target": "evidence:ev-orion-retrieval",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:orion",
+   "target": "evidence:ev-orion-sandbox",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:prism",
+   "target": "evidence:ev-prism-consumer",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:prism",
+   "target": "evidence:ev-prism-language",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:prism",
+   "target": "evidence:ev-prism-milvus",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:prism",
+   "target": "evidence:ev-prism-onnx",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:prism",
+   "target": "evidence:ev-prism-producer",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:prism",
+   "target": "evidence:ev-prism-search",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:soil-ph-vit",
+   "target": "evidence:ev-soil-ph-vit",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:student-performance",
+   "target": "evidence:ev-student-performance-description",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:volo",
+   "target": "evidence:ev-volo",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:waf",
+   "target": "evidence:ev-waf-description",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "project:xsx",
+   "target": "evidence:ev-xsx",
+   "type": "hasEvidence"
+  },
+  {
+   "source": "research:research-data-structures-and-algorithms-in-c",
+   "target": "tech:c-plus-plus",
+   "type": "investigates"
+  },
+  {
+   "source": "research:research-deploying-and-optimising-intelligent-systems",
+   "target": "cap:distributed-inference",
+   "type": "investigates"
+  },
+  {
+   "source": "research:research-deploying-and-optimising-intelligent-systems",
+   "target": "cap:inference-optimization",
+   "type": "investigates"
+  },
+  {
+   "source": "research:research-deploying-and-optimising-intelligent-systems",
+   "target": "cap:mlops",
+   "type": "investigates"
+  },
+  {
+   "source": "research:research-deploying-and-optimising-intelligent-systems",
+   "target": "cap:model-serving",
+   "type": "investigates"
+  },
+  {
+   "source": "evidence:ev-churn-description",
+   "target": "repo:churn",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-crop-disease-description",
+   "target": "repo:crop-disease",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-forest-description",
+   "target": "repo:forest",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-fr-ai",
+   "target": "repo:fr-ai",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-generative-data-studio",
+   "target": "repo:generative-data-studio",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-ghost-cli-approval",
+   "target": "repo:ghost-cli",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-ghost-cli-debate",
+   "target": "repo:ghost-cli",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-ghost-cli-language",
+   "target": "repo:ghost-cli",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-ghost-cli-model-diagnosis",
+   "target": "repo:ghost-cli",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-ghost-cli-wrapper",
+   "target": "repo:ghost-cli",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-glassbox-activations",
+   "target": "repo:glassbox",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-glassbox-language",
+   "target": "repo:glassbox",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-glassbox-vector",
+   "target": "repo:glassbox",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-glassbox-wrapper",
+   "target": "repo:glassbox",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-llm-court-graph",
+   "target": "repo:llm-court",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-llm-court-language",
+   "target": "repo:llm-court",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-llm-court-pgvector",
+   "target": "repo:llm-court",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-llm-court-vision",
+   "target": "repo:llm-court",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-orbit-description",
+   "target": "repo:orbit",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-orion-language",
+   "target": "repo:orion",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-orion-mcp",
+   "target": "repo:orion",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-orion-pipeline",
+   "target": "repo:orion",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-orion-retrieval",
+   "target": "repo:orion",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-orion-sandbox",
+   "target": "repo:orion",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-prism-consumer",
+   "target": "repo:prism",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-prism-language",
+   "target": "repo:prism",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-prism-milvus",
+   "target": "repo:prism",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-prism-onnx",
+   "target": "repo:prism",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-prism-producer",
+   "target": "repo:prism",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-prism-search",
+   "target": "repo:prism",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-quantization-benchmark",
+   "target": "repo:llm-quantization-benchmark",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-soil-ph-vit",
+   "target": "repo:soil-ph-vit",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-student-performance-description",
+   "target": "repo:student-performance",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-volo",
+   "target": "repo:volo",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-waf-description",
+   "target": "repo:waf",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "evidence:ev-xsx",
+   "target": "repo:xsx",
+   "type": "originatesFrom"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-college-robotics-club-head-of-graphic-designing",
+   "type": "participatedIn"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-college-robotics-club-programming-team-member",
+   "type": "participatedIn"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-e-yantra-robotics-competition-iit-bombay-competitor-theme-hola-the-explorer",
+   "type": "participatedIn"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-loop-2-0-national-level-hackathon-main-lead",
+   "type": "participatedIn"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-loop-national-level-hackathon-organiser",
+   "type": "participatedIn"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-robomania-national-level-robotics-event-organiser",
+   "type": "participatedIn"
+  },
+  {
+   "source": "person:self",
+   "target": "experience:exp-robowars-participant",
+   "type": "participatedIn"
+  },
+  {
+   "source": "cap:distributed-inference",
+   "target": "cap:event-driven-systems",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:distributed-inference",
+   "target": "cap:model-serving",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:full-stack-development",
+   "target": "cap:api-development",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:full-stack-development",
+   "target": "cap:frontend-development",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:knowledge-graphs",
+   "target": "cap:retrieval-augmented-generation",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:llm-as-a-judge",
+   "target": "cap:agentic-systems",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:mlops",
+   "target": "cap:containerization",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:mlops",
+   "target": "cap:model-serving",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:model-serving",
+   "target": "cap:inference-optimization",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:retrieval-augmented-generation",
+   "target": "cap:vector-retrieval",
+   "type": "relatedTo"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "project:llm-court",
+   "type": "relatedTo"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "project:orion",
+   "type": "relatedTo"
+  },
+  {
+   "source": "cap:agentic-systems",
+   "target": "cap:large-language-models",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:api-development",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:computer-vision",
+   "target": "cap:artificial-intelligence",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:containerization",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:data-analysis",
+   "target": "cap:data-science",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:deep-learning",
+   "target": "cap:machine-learning",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:developer-tooling",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:distributed-inference",
+   "target": "cap:ai-infrastructure",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:event-branding",
+   "target": "cap:creative-technology",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:event-driven-systems",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:event-organisation",
+   "target": "cap:leadership-and-organising",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:frontend-development",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:full-stack-development",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "cap:creative-technology",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:inference-optimization",
+   "target": "cap:ai-infrastructure",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:interface-design",
+   "target": "cap:creative-technology",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:knowledge-graphs",
+   "target": "cap:artificial-intelligence",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:large-language-models",
+   "target": "cap:natural-language-processing",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:llm-as-a-judge",
+   "target": "cap:large-language-models",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:machine-learning",
+   "target": "cap:artificial-intelligence",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:mlops",
+   "target": "cap:ai-infrastructure",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:model-context-protocol",
+   "target": "cap:agentic-systems",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:model-interpretability",
+   "target": "cap:artificial-intelligence",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:model-quantization",
+   "target": "cap:inference-optimization",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:model-serving",
+   "target": "cap:ai-infrastructure",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:multi-agent-systems",
+   "target": "cap:agentic-systems",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:natural-language-processing",
+   "target": "cap:artificial-intelligence",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:observability",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:real-time-communication",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:retrieval-augmented-generation",
+   "target": "cap:large-language-models",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:synthetic-data",
+   "target": "cap:data-science",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:system-architecture",
+   "target": "cap:software-engineering",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:vector-retrieval",
+   "target": "cap:ai-infrastructure",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "cap:creative-technology",
+   "type": "specializes"
+  },
+  {
+   "source": "cap:api-development",
+   "target": "evidence:ev-portfolio-backend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:api-development",
+   "target": "evidence:ev-prism-search",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:computer-vision",
+   "target": "evidence:ev-fr-ai",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:computer-vision",
+   "target": "evidence:ev-prism-consumer",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:computer-vision",
+   "target": "evidence:ev-volo",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:containerization",
+   "target": "evidence:ev-orion-sandbox",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:data-analysis",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:deep-learning",
+   "target": "evidence:ev-soil-ph-vit",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:developer-tooling",
+   "target": "evidence:ev-ghost-cli-approval",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:developer-tooling",
+   "target": "evidence:ev-ghost-cli-wrapper",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:distributed-inference",
+   "target": "evidence:ev-exploring-deploying-and-optimising-intelligent-systems",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:event-organisation",
+   "target": "evidence:ev-exp-loop",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:event-organisation",
+   "target": "evidence:ev-exp-loop2",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:event-organisation",
+   "target": "evidence:ev-exp-robomania",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:frontend-development",
+   "target": "evidence:ev-portfolio-frontend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:full-stack-development",
+   "target": "evidence:ev-orbit-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-exp-robotics-design",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:inference-optimization",
+   "target": "evidence:ev-exploring-deploying-and-optimising-intelligent-systems",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:knowledge-graphs",
+   "target": "evidence:ev-portfolio-rudra-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:large-language-models",
+   "target": "evidence:ev-ghost-cli-model-diagnosis",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:large-language-models",
+   "target": "evidence:ev-llm-court-vision",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:leadership-and-organising",
+   "target": "evidence:ev-exp-loop2",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:llm-as-a-judge",
+   "target": "evidence:ev-xsx",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:machine-learning",
+   "target": "evidence:ev-churn-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:machine-learning",
+   "target": "evidence:ev-crop-disease-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:machine-learning",
+   "target": "evidence:ev-forest-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:machine-learning",
+   "target": "evidence:ev-student-performance-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:machine-learning",
+   "target": "evidence:ev-waf-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:mlops",
+   "target": "evidence:ev-exploring-deploying-and-optimising-intelligent-systems",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:model-context-protocol",
+   "target": "evidence:ev-orion-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:model-context-protocol",
+   "target": "evidence:ev-portfolio-rudra-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:model-quantization",
+   "target": "evidence:ev-quantization-benchmark",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:model-serving",
+   "target": "evidence:ev-exploring-deploying-and-optimising-intelligent-systems",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:observability",
+   "target": "evidence:ev-orion-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:robotics",
+   "target": "evidence:ev-exp-eyantra",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:robotics",
+   "target": "evidence:ev-exp-robotics-programming",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:robotics",
+   "target": "evidence:ev-exp-robowars",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:synthetic-data",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-exp-robotics-design",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:apache-kafka",
+   "target": "evidence:ev-prism-producer",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:apple-mlx",
+   "target": "evidence:ev-glassbox-activations",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:apple-mlx",
+   "target": "evidence:ev-glassbox-wrapper",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:bitsandbytes",
+   "target": "evidence:ev-quantization-benchmark",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:blip",
+   "target": "evidence:ev-fr-ai",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:c-plus-plus",
+   "target": "evidence:ev-exploring-data-structures-and-algorithms-in-c",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:ctgan",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:docker",
+   "target": "evidence:ev-orion-sandbox",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:docker-compose",
+   "target": "evidence:ev-orion-sandbox",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:fastapi",
+   "target": "evidence:ev-orbit-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:fastapi",
+   "target": "evidence:ev-portfolio-backend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:fastapi",
+   "target": "evidence:ev-prism-search",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:fastmcp",
+   "target": "evidence:ev-orion-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:fastmcp",
+   "target": "evidence:ev-portfolio-rudra-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:groq",
+   "target": "evidence:ev-ghost-cli-model-diagnosis",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:langgraph",
+   "target": "evidence:ev-llm-court-graph",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:langgraph",
+   "target": "evidence:ev-orion-pipeline",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:langgraph",
+   "target": "evidence:ev-xsx",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:llamaindex",
+   "target": "evidence:ev-orion-retrieval",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:loki",
+   "target": "evidence:ev-orion-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:milvus",
+   "target": "evidence:ev-prism-milvus",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:next-js",
+   "target": "evidence:ev-orbit-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:next-js",
+   "target": "evidence:ev-portfolio-frontend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:nvidia-triton",
+   "target": "evidence:ev-prism-consumer",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:ollama",
+   "target": "evidence:ev-fr-ai",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:onnx",
+   "target": "evidence:ev-prism-onnx",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:opencv",
+   "target": "evidence:ev-prism-producer",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:pandas",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:prometheus",
+   "target": "evidence:ev-orion-mcp",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:python",
+   "target": "evidence:ev-ghost-cli-language",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:python",
+   "target": "evidence:ev-glassbox-language",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:python",
+   "target": "evidence:ev-llm-court-language",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:python",
+   "target": "evidence:ev-orion-language",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:python",
+   "target": "evidence:ev-portfolio-backend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:python",
+   "target": "evidence:ev-prism-language",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:pytorch",
+   "target": "evidence:ev-soil-ph-vit",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:qwen",
+   "target": "evidence:ev-glassbox-activations",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:react",
+   "target": "evidence:ev-portfolio-frontend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:sdv",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:supabase",
+   "target": "evidence:ev-orbit-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:tailwind-css",
+   "target": "evidence:ev-portfolio-frontend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:typescript",
+   "target": "evidence:ev-orbit-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:typescript",
+   "target": "evidence:ev-portfolio-frontend",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:ultralytics",
+   "target": "evidence:ev-volo",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:vision-transformers",
+   "target": "evidence:ev-soil-ph-vit",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:websockets",
+   "target": "evidence:ev-orbit-description",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:ydata-profiling",
+   "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:yolo",
+   "target": "evidence:ev-prism-consumer",
+   "type": "supportedBy"
+  },
+  {
+   "source": "tech:yolo",
+   "target": "evidence:ev-volo",
+   "type": "supportedBy"
+  },
+  {
+   "source": "project:fr-ai",
+   "target": "tech:blip",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:fr-ai",
+   "target": "tech:ollama",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:fr-ai",
+   "target": "tech:opencv",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "tech:ctgan",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "tech:pandas",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "tech:sdv",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:generative-data-studio",
+   "target": "tech:ydata-profiling",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "tech:gitpython",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "tech:groq",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "tech:python",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "tech:rich",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:ghost-cli",
+   "target": "tech:typer",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "tech:apple-mlx",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "tech:numpy",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "tech:python",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:glassbox",
+   "target": "tech:qwen",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "tech:docker-compose",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "tech:groq",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "tech:langgraph",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "tech:pgvector",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "tech:postgresql",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:llm-court",
+   "target": "tech:python",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:llm-quantization-benchmark",
+   "target": "tech:bitsandbytes",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:llm-quantization-benchmark",
+   "target": "tech:pynvml",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:llm-quantization-benchmark",
+   "target": "tech:pytorch",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:llm-quantization-benchmark",
+   "target": "tech:transformers",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orbit",
+   "target": "tech:fastapi",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orbit",
+   "target": "tech:next-js",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orbit",
+   "target": "tech:supabase",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orbit",
+   "target": "tech:typescript",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orbit",
+   "target": "tech:websockets",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:fastapi",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:fastmcp",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:grafana",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:langgraph",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:llamaindex",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:loki",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:prometheus",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:orion",
+   "target": "tech:python",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:apache-kafka",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:docker",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:fastapi",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:milvus",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:nvidia-triton",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:opencv",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:python",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:prism",
+   "target": "tech:yolo",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:soil-ph-vit",
+   "target": "tech:pytorch",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:soil-ph-vit",
+   "target": "tech:vision-transformers",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:volo",
+   "target": "tech:opencv",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:volo",
+   "target": "tech:pytorch",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:volo",
+   "target": "tech:ultralytics",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:xsx",
+   "target": "tech:chainlit",
+   "type": "uses",
+   "basis": "declared"
+  },
+  {
+   "source": "project:xsx",
+   "target": "tech:langgraph",
+   "type": "uses",
+   "basis": "evidenced"
+  },
+  {
+   "source": "project:xsx",
+   "target": "tech:python",
+   "type": "uses",
+   "basis": "declared"
+  }
+ ]
+}

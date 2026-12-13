@@ -1,0 +1,124 @@
+# Single source of truth for the website AND the chatbot.
+# Anything with `public: false` is never shown and never reaches the chatbot.
+profile:
+  name: Rudra Sawant
+  headline: I build AI that has to defend its answers.
+  subline: Multi-agent debate, video pipelines, and the visuals for the events I run.
+  intro: >-
+    Electronics and Telecommunication student in Mumbai. I headed graphic design for my college
+    Robotics Club and I'm leading the LOOP 2.0 hackathon.
+  about:
+    - title: Who I am
+      body: >-
+        A B.E. Electronics and Telecommunication Engineering student at Bharati Vidyapeeth College
+        of Engineering, Navi Mumbai (University of Mumbai). My interest is in how machines reason,
+        learn, represent knowledge and make decisions.
+    - title: How I build
+      body: >-
+        I prefer projects that solve a real problem and have technical depth over thin wrappers
+        around a model API. I care about the whole system: how data moves, where it fails, and
+        what can honestly be claimed about it.
+    - title: Why design matters to me
+      body: >-
+        I headed graphic design in my college Robotics Club while also being on its programming
+        team. Explaining a system clearly and making it work are two parts of the same job.
+
+contact:
+  # Fill these in. Empty values are hidden on the live site.
+  email: "rudra.sawnt12@gmail.com"
+  phone: "+91 84337 59565"           # e.g. "+91 98765 43210". Shown at the end of the landing page when filled in.
+  linkedin: "https://www.linkedin.com/in/rudra-sawant-ba4031325/"
+  resume: "rudra-sawant-resume.pdf"          # put the PDF in frontend/public/ and write e.g. /rudra-sawant-resume.pdf
+  github: https://github.com/rudra-swnt-12
+
+skills:
+  - group: AI and machine learning
+    items: [PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, Transformers, YOLO, Vision Transformers, MLX, LLM inference and quantization]
+  - group: Generative and agentic AI
+    items: [LangGraph, LangChain, RAG, MCP, Tree of Thoughts, Multi-agent architectures, LLM-as-a-Judge, Vector databases]
+  - group: Backend and infrastructure
+    items: [FastAPI, Docker, PostgreSQL, pgvector, Kafka, Milvus, NVIDIA Triton, Prometheus, Loki, Grafana, WebSockets, Supabase]
+  - group: Languages
+    items: [Python, C++, C, JavaScript, TypeScript, Bash]
+  - group: Data science
+    items: [Pandas, NumPy, Matplotlib, Plotly, SDV, CTGAN, ydata-profiling, Statistical analysis]
+  - group: Design and frontend
+    items: [Figma, Canva, Adobe Illustrator, React, Next.js, Tailwind CSS, Framer Motion]
+
+experience:
+  - when: February to March 2027
+    title: LOOP 2.0, national-level hackathon
+    role: Main Lead
+    kind: Leadership
+    state: Upcoming
+    points:
+      - Leading the technical, social media, event management and sponsorship teams.
+      - Overseeing brochures, Unstop banners, problem statements and participant communication.
+    public: true
+  - when: "2026–27"
+    title: e-Yantra Robotics Competition, IIT Bombay
+    role: Competitor, theme "Hola The Explorer"
+    kind: Competition
+    state: Completed Stage 1
+    points:
+      - The theme is a multi-robot exploration challenge with three holonomic robots.
+    public: true
+  - when: ""
+    title: College Robotics Club
+    role: Head of Graphic Designing
+    kind: Leadership
+    state: ""
+    points:
+      - Led the club's graphic design work, including visual communication and digital presence.
+    public: true
+  - when: ""
+    title: College Robotics Club
+    role: Programming Team member
+    kind: Engineering
+    state: ""
+    points:
+      - Worked on the technical side of the club's robotics activities.
+    public: true
+  - when: Previous edition
+    title: LOOP, national-level hackathon
+    role: Organiser
+    kind: Organising
+    state: Completed
+    points:
+      - Helped organise and coordinate an event with approximately 200 participants.
+    public: true
+  - when: ""
+    title: RoboMania, national-level robotics event
+    role: Organiser
+    kind: Organising
+    state: Completed
+    points:
+      - Helped organise an event that featured three competitions.
+    public: true
+  - when: ""
+    title: RoboWars
+    role: Participant
+    kind: Competition
+    state: ""
+    points:
+      - Took part in competitive robotics.
+    public: true
+
+exploring:
+  - title: Data structures and algorithms in C++
+    stage: Learning
+    body: Building deeper algorithmic understanding.
+    public: true
+  - title: Deploying and optimising intelligent systems
+    stage: Future interest
+    body: Inference optimisation, distributed infrastructure and reliability beyond model training.
+    public: true
+  # Private until you confirm these may be public (set public: true).
+  - title: Neural-symbolic guardrails and ontological RAG
+    stage: Research project
+    body: Comparing a GraphRAG pipeline with an OWL-ontology pipeline for autonomous operational agents.
+    public: false
+  - title: Active behavioural verification for a ground vehicle
+    stage: Capstone direction, not completed
+    body: A four-person project in which the vehicle repositions to resolve ambiguous behaviour classification.
+    public: false

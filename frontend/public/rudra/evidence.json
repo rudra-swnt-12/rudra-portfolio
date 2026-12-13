@@ -1,0 +1,1095 @@
+{
+ "schema_version": "1.0",
+ "evidence": [
+  {
+   "id": "ev-ghost-cli-language",
+   "project_id": "ghost-cli",
+   "claims": [
+    "python"
+   ],
+   "facts": [
+    "python-implementation"
+   ],
+   "evidence_type": "repository_metadata",
+   "repository_url": "https://github.com/rudra-swnt-12/ghost-cli",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "The tool is implemented in Python.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-ghost-cli-wrapper",
+   "project_id": "ghost-cli",
+   "claims": [
+    "developer-tooling"
+   ],
+   "facts": [
+    "cli-process-wrapping"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/ghost-cli",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Wraps a command and captures its error output when it fails, or reads a log file.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Patched code is not executed or tested before you apply it."
+   ]
+  },
+  {
+   "id": "ev-ghost-cli-model-diagnosis",
+   "project_id": "ghost-cli",
+   "claims": [
+    "groq",
+    "large-language-models"
+   ],
+   "facts": [
+    "llm-call"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/ghost-cli",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Asks a model for a root cause, suspect file and line, using Groq models.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The code names some Groq models that have since been retired",
+    "so it needs updating before it will run."
+   ]
+  },
+  {
+   "id": "ev-ghost-cli-debate",
+   "project_id": "ghost-cli",
+   "claims": [],
+   "facts": [
+    "debate-roles",
+    "judge-verdict"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/ghost-cli",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Runs one round of defence, prosecution and verdict against a written set of repair rules.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The debate is a single round.",
+    "Line-level blame is not implemented yet."
+   ]
+  },
+  {
+   "id": "ev-ghost-cli-approval",
+   "project_id": "ghost-cli",
+   "claims": [
+    "developer-tooling"
+   ],
+   "facts": [
+    "human-approval"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/ghost-cli",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Shows a diff, asks for confirmation, backs up the file and supports rollback.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-prism-language",
+   "project_id": "prism",
+   "claims": [
+    "python"
+   ],
+   "facts": [
+    "python-implementation"
+   ],
+   "evidence_type": "repository_metadata",
+   "repository_url": "https://github.com/rudra-swnt-12/prism",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "The pipeline is implemented in Python.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-prism-producer",
+   "project_id": "prism",
+   "claims": [
+    "apache-kafka",
+    "opencv"
+   ],
+   "facts": [
+    "kafka-producer"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/prism",
+   "file_path": "src/prism/ingestion/producer.py",
+   "commit_sha": "c3482849840273093c4911987c4ba07675b93f6f",
+   "permalink": "https://github.com/rudra-swnt-12/prism/blob/c3482849840273093c4911987c4ba07675b93f6f/src/prism/ingestion/producer.py",
+   "source_note": null,
+   "description": "A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-prism-consumer",
+   "project_id": "prism",
+   "claims": [
+    "nvidia-triton",
+    "yolo",
+    "computer-vision"
+   ],
+   "facts": [
+    "kafka-consumer",
+    "triton-inference"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/prism",
+   "file_path": "src/prism/inference/processor.py",
+   "commit_sha": "c3482849840273093c4911987c4ba07675b93f6f",
+   "permalink": "https://github.com/rudra-swnt-12/prism/blob/c3482849840273093c4911987c4ba07675b93f6f/src/prism/inference/processor.py",
+   "source_note": null,
+   "description": "A consumer runs each frame through YOLOv8 on Triton Inference Server.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "A pretrained detector is used. No detector was trained here."
+   ]
+  },
+  {
+   "id": "ev-prism-onnx",
+   "project_id": "prism",
+   "claims": [
+    "onnx"
+   ],
+   "facts": [
+    "onnx-export"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/prism",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "The YOLOv8 model is exported to ONNX, which needed an opset compatibility change.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-prism-milvus",
+   "project_id": "prism",
+   "claims": [
+    "milvus"
+   ],
+   "facts": [
+    "vector-store-write"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/prism",
+   "file_path": "src/prism/database/milvus_client.py",
+   "commit_sha": "c3482849840273093c4911987c4ba07675b93f6f",
+   "permalink": "https://github.com/rudra-swnt-12/prism/blob/c3482849840273093c4911987c4ba07675b93f6f/src/prism/database/milvus_client.py",
+   "source_note": null,
+   "description": "The first 8,400 values of the flattened detector output are stored as the frame's vector in Milvus (IVF_FLAT index, L2 distance).",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The vector is a slice of raw detector output",
+    "not a trained image embedding.",
+    "Match quality is unmeasured."
+   ]
+  },
+  {
+   "id": "ev-prism-search",
+   "project_id": "prism",
+   "claims": [
+    "fastapi",
+    "api-development"
+   ],
+   "facts": [
+    "vector-query-endpoint"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/prism",
+   "file_path": "src/prism/api/routes.py",
+   "commit_sha": "c3482849840273093c4911987c4ba07675b93f6f",
+   "permalink": "https://github.com/rudra-swnt-12/prism/blob/c3482849840273093c4911987c4ba07675b93f6f/src/prism/api/routes.py",
+   "source_note": null,
+   "description": "A FastAPI endpoint accepts a query image and returns the closest stored frames.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Search is by image only.",
+    "Returned timestamps record when a frame was ingested",
+    "not its position in the video."
+   ]
+  },
+  {
+   "id": "ev-glassbox-language",
+   "project_id": "glassbox",
+   "claims": [
+    "python"
+   ],
+   "facts": [
+    "python-implementation"
+   ],
+   "evidence_type": "repository_metadata",
+   "repository_url": "https://github.com/rudra-swnt-12/glassbox",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "The experiment is implemented in Python.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-glassbox-activations",
+   "project_id": "glassbox",
+   "claims": [
+    "apple-mlx",
+    "qwen"
+   ],
+   "facts": [
+    "activation-extraction"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/glassbox",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "A single small model and a single layer."
+   ]
+  },
+  {
+   "id": "ev-glassbox-vector",
+   "project_id": "glassbox",
+   "claims": [],
+   "facts": [
+    "difference-of-means-vector"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/glassbox",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A steering vector is built from eight pairs of true and false statements.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Eight pairs is a very small probe set.",
+    "There is no quantitative evaluation."
+   ]
+  },
+  {
+   "id": "ev-glassbox-wrapper",
+   "project_id": "glassbox",
+   "claims": [
+    "apple-mlx"
+   ],
+   "facts": [
+    "steering-wrapper"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/glassbox",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A wrapper layer adds the vector, scaled by a configurable coefficient, during generation.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Steering does not guarantee truthfulness or factual correctness."
+   ]
+  },
+  {
+   "id": "ev-llm-court-language",
+   "project_id": "llm-court",
+   "claims": [
+    "python"
+   ],
+   "facts": [
+    "python-implementation"
+   ],
+   "evidence_type": "repository_metadata",
+   "repository_url": "https://github.com/rudra-swnt-12/llm_court",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "The system is implemented in Python.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-llm-court-graph",
+   "project_id": "llm-court",
+   "claims": [
+    "langgraph"
+   ],
+   "facts": [
+    "agent-graph",
+    "debate-roles",
+    "judge-verdict",
+    "revision-loop"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/llm_court",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The judge is a model. A pass is not proof that the code is correct."
+   ]
+  },
+  {
+   "id": "ev-llm-court-vision",
+   "project_id": "llm-court",
+   "claims": [
+    "large-language-models"
+   ],
+   "facts": [
+    "vision-model-call"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/llm_court",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "An optional investigator step reads a screenshot with a vision model.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Some configured Groq models have since been retired."
+   ]
+  },
+  {
+   "id": "ev-llm-court-pgvector",
+   "project_id": "llm-court",
+   "claims": [],
+   "facts": [
+    "retrieval-code-unrouted"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/llm_court",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Code for retrieving similar past cases from PostgreSQL with pgvector.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The retrieval node is defined but the current graph never routes to it",
+    "so it does not run. It is therefore not counted as evidence for pgvector or PostgreSQL."
+   ]
+  },
+  {
+   "id": "ev-orion-language",
+   "project_id": "orion",
+   "claims": [
+    "python"
+   ],
+   "facts": [
+    "python-implementation"
+   ],
+   "evidence_type": "repository_metadata",
+   "repository_url": "https://github.com/rudra-swnt-12/orion",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "The agent is implemented in Python.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-orion-pipeline",
+   "project_id": "orion",
+   "claims": [
+    "langgraph"
+   ],
+   "facts": [
+    "agent-graph",
+    "llm-synthesis"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/orion",
+   "file_path": "src/agent/graph.py",
+   "commit_sha": "9b0ec2de9290cfb87af43251a618a14a55bb3f3a",
+   "permalink": "https://github.com/rudra-swnt-12/orion/blob/9b0ec2de9290cfb87af43251a618a14a55bb3f3a/src/agent/graph.py",
+   "source_note": null,
+   "description": "A three-step LangGraph pipeline of expand, evaluate and synthesise.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-orion-retrieval",
+   "project_id": "orion",
+   "claims": [
+    "llamaindex"
+   ],
+   "facts": [
+    "retrieval-over-kb"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/orion",
+   "file_path": "src/brain/engine.py",
+   "commit_sha": "9b0ec2de9290cfb87af43251a618a14a55bb3f3a",
+   "permalink": "https://github.com/rudra-swnt-12/orion/blob/9b0ec2de9290cfb87af43251a618a14a55bb3f3a/src/brain/engine.py",
+   "source_note": null,
+   "description": "Retrieval over a small knowledge base of runbooks and postmortems with LlamaIndex.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The knowledge base is small."
+   ]
+  },
+  {
+   "id": "ev-orion-mcp",
+   "project_id": "orion",
+   "claims": [
+    "fastmcp",
+    "model-context-protocol",
+    "prometheus",
+    "loki",
+    "observability"
+   ],
+   "facts": [
+    "mcp-tool-calls",
+    "parallel-tool-calls"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/orion",
+   "file_path": "mcp_servers/mcp_prometheus.py",
+   "commit_sha": "9b0ec2de9290cfb87af43251a618a14a55bb3f3a",
+   "permalink": "https://github.com/rudra-swnt-12/orion/blob/9b0ec2de9290cfb87af43251a618a14a55bb3f3a/mcp_servers/mcp_prometheus.py",
+   "source_note": null,
+   "description": "MCP servers for Prometheus and Loki, with tool calls run in parallel.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "It runs against a simulated system and is not production incident-management experience.",
+    "Root-cause accuracy has not been evaluated."
+   ]
+  },
+  {
+   "id": "ev-orion-sandbox",
+   "project_id": "orion",
+   "claims": [
+    "docker-compose",
+    "docker",
+    "containerization"
+   ],
+   "facts": [
+    "compose-sandbox"
+   ],
+   "evidence_type": "configuration",
+   "repository_url": "https://github.com/rudra-swnt-12/orion",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A Docker Compose sandbox with a fake application.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-quantization-benchmark",
+   "project_id": "llm-quantization-benchmark",
+   "claims": [
+    "model-quantization",
+    "bitsandbytes"
+   ],
+   "facts": [
+    "quantization-benchmark-script"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/llm-quantization-benchmark",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "It is written to run on an NVIDIA GPU.",
+    "Measured results are not reported on this site."
+   ]
+  },
+  {
+   "id": "ev-generative-data-studio",
+   "project_id": "generative-data-studio",
+   "claims": [
+    "synthetic-data",
+    "data-analysis",
+    "sdv",
+    "ctgan",
+    "pandas",
+    "ydata-profiling"
+   ],
+   "facts": [
+    "synthetic-data-tools"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/Generative_Data_Studio",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The quality review is written by a model. It is not a statistical validation."
+   ]
+  },
+  {
+   "id": "ev-volo",
+   "project_id": "volo",
+   "claims": [
+    "computer-vision",
+    "yolo",
+    "ultralytics"
+   ],
+   "facts": [
+    "yolo-scripts"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/VOLO",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "YOLOv8 object detection and instance segmentation scripts.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Demonstration scripts."
+   ]
+  },
+  {
+   "id": "ev-xsx",
+   "project_id": "xsx",
+   "claims": [
+    "langgraph",
+    "llm-as-a-judge"
+   ],
+   "facts": [
+    "judge-verdict",
+    "revision-loop",
+    "prompt-optimisation"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/xsx",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Syntax is judged by a model",
+    "not a compiler."
+   ]
+  },
+  {
+   "id": "ev-fr-ai",
+   "project_id": "fr-ai",
+   "claims": [
+    "ollama",
+    "blip",
+    "computer-vision"
+   ],
+   "facts": [
+    "local-model-call"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/Fr_AI",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Experimental."
+   ]
+  },
+  {
+   "id": "ev-soil-ph-vit",
+   "project_id": "soil-ph-vit",
+   "claims": [
+    "vision-transformers",
+    "pytorch",
+    "deep-learning"
+   ],
+   "facts": [
+    "vit-training"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": "https://github.com/rudra-swnt-12/Soil-pH-ViT",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Vision Transformer regression trained on synthetic imagery.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "The labels are random and the imagery is synthetic.",
+    "It is not validated on real soil."
+   ]
+  },
+  {
+   "id": "ev-portfolio-frontend",
+   "project_id": null,
+   "claims": [
+    "next-js",
+    "react",
+    "typescript",
+    "tailwind-css",
+    "frontend-development"
+   ],
+   "facts": [
+    "web-frontend"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "This website's own source code",
+   "description": "The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": []
+  },
+  {
+   "id": "ev-portfolio-backend",
+   "project_id": null,
+   "claims": [
+    "fastapi",
+    "api-development",
+    "python"
+   ],
+   "facts": [
+    "api-service"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "This website's own source code",
+   "description": "The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "Not yet checked against a live model API."
+   ]
+  },
+  {
+   "id": "ev-portfolio-rudra-mcp",
+   "project_id": null,
+   "claims": [
+    "knowledge-graphs",
+    "model-context-protocol",
+    "fastmcp"
+   ],
+   "facts": [
+    "knowledge-graph-build",
+    "mcp-server"
+   ],
+   "evidence_type": "source_code",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "This website's own source code (rudra-mcp/)",
+   "description": "A typed knowledge graph of this portfolio is generated from the content files, with an explainable rule engine and a read-only MCP server, covered by tests.",
+   "verification_status": "reviewed",
+   "verification_method": "static_source_reading",
+   "verified_at": "2026-12",
+   "limitations": [
+    "One person's portfolio only. It has not been used with other data.",
+    "Tested with the official MCP Python SDK client only."
+   ]
+  },
+  {
+   "id": "ev-orbit-description",
+   "project_id": "orbit",
+   "claims": [
+    "next-js",
+    "typescript",
+    "fastapi",
+    "websockets",
+    "supabase",
+    "full-stack-development"
+   ],
+   "facts": [],
+   "evidence_type": "repository_description",
+   "repository_url": "https://github.com/rudra-swnt-12/orbit",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "A collaboration and project management app with chat, tasks and AI summaries.",
+   "verification_status": "pending_review",
+   "verification_method": "static_source_reading",
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-student-performance-description",
+   "project_id": "student-performance",
+   "claims": [
+    "machine-learning"
+   ],
+   "facts": [],
+   "evidence_type": "repository_description",
+   "repository_url": "https://github.com/rudra-swnt-12/Student_performance_Indicator",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Student score prediction project.",
+   "verification_status": "pending_review",
+   "verification_method": "static_source_reading",
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-churn-description",
+   "project_id": "churn",
+   "claims": [
+    "machine-learning"
+   ],
+   "facts": [],
+   "evidence_type": "repository_description",
+   "repository_url": "https://github.com/rudra-swnt-12/Customer_Churn_Predictor",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Customer churn prediction project.",
+   "verification_status": "pending_review",
+   "verification_method": "static_source_reading",
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-crop-disease-description",
+   "project_id": "crop-disease",
+   "claims": [
+    "machine-learning"
+   ],
+   "facts": [],
+   "evidence_type": "repository_description",
+   "repository_url": "https://github.com/rudra-swnt-12/Crop-DiseasePrediction-Model",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Agricultural machine learning project.",
+   "verification_status": "pending_review",
+   "verification_method": "static_source_reading",
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-forest-description",
+   "project_id": "forest",
+   "claims": [
+    "machine-learning"
+   ],
+   "facts": [],
+   "evidence_type": "repository_description",
+   "repository_url": "https://github.com/rudra-swnt-12/Algerian_Forest_Model",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Machine learning project on forest data.",
+   "verification_status": "pending_review",
+   "verification_method": "static_source_reading",
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-waf-description",
+   "project_id": "waf",
+   "claims": [
+    "machine-learning"
+   ],
+   "facts": [],
+   "evidence_type": "repository_description",
+   "repository_url": "https://github.com/rudra-swnt-12/WAF_Model",
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": null,
+   "description": "Web application firewall machine learning experiment.",
+   "verification_status": "pending_review",
+   "verification_method": "static_source_reading",
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-exp-robotics-design",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: College Robotics Club | Head of Graphic Designing",
+   "description": "Led the club's graphic design work, including visual communication and digital presence.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": [
+    "No design artefacts are published on this site yet."
+   ]
+  },
+  {
+   "id": "ev-exp-robotics-programming",
+   "project_id": null,
+   "claims": [
+    "robotics"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: College Robotics Club | Programming Team member",
+   "description": "Worked on the technical side of the club's robotics activities.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": [
+    "Individual contributions are not itemised."
+   ]
+  },
+  {
+   "id": "ev-exp-eyantra",
+   "project_id": null,
+   "claims": [
+    "robotics"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: e-Yantra Robotics Competition, IIT Bombay | Competitor, theme \"Hola The Explorer\"",
+   "description": "Competed in a multi-robot exploration challenge with three holonomic robots.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": [
+    "Stage 1 is the furthest stage completed."
+   ]
+  },
+  {
+   "id": "ev-exp-robowars",
+   "project_id": null,
+   "claims": [
+    "robotics"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: RoboWars | Participant",
+   "description": "Took part in competitive robotics.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-exp-loop2",
+   "project_id": null,
+   "claims": [
+    "leadership-and-organising",
+    "event-organisation"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: LOOP 2.0, national-level hackathon | Main Lead",
+   "description": "Leading the technical, social media, event management and sponsorship teams.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": [
+    "The event has not taken place yet."
+   ]
+  },
+  {
+   "id": "ev-exp-loop",
+   "project_id": null,
+   "claims": [
+    "event-organisation"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: LOOP, national-level hackathon | Organiser",
+   "description": "Helped organise and coordinate an event with approximately 200 participants.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-exp-robomania",
+   "project_id": null,
+   "claims": [
+    "event-organisation"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Experience: RoboMania, national-level robotics event | Organiser",
+   "description": "Helped organise an event that featured three competitions.",
+   "verification_status": "self_reported",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-exploring-data-structures-and-algorithms-in-c",
+   "project_id": null,
+   "claims": [
+    "c-plus-plus"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Currently exploring: Data structures and algorithms in C++",
+   "description": "Learning: Building deeper algorithmic understanding.",
+   "verification_status": "exploring",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": []
+  },
+  {
+   "id": "ev-exploring-deploying-and-optimising-intelligent-systems",
+   "project_id": null,
+   "claims": [
+    "inference-optimization",
+    "model-serving",
+    "distributed-inference",
+    "mlops"
+   ],
+   "facts": [],
+   "evidence_type": "documentation",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Currently exploring: Deploying and optimising intelligent systems",
+   "description": "Future interest: Inference optimisation, distributed infrastructure and reliability beyond model training.",
+   "verification_status": "exploring",
+   "verification_method": null,
+   "verified_at": null,
+   "limitations": []
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0",
+ "experience": [
+  {
+   "when": "February to March 2027",
+   "title": "LOOP 2.0, national-level hackathon",
+   "role": "Main Lead",
+   "kind": "Leadership",
+   "state": "Upcoming",
+   "points": [
+    "Leading the technical, social media, event management and sponsorship teams.",
+    "Overseeing brochures, Unstop banners, problem statements and participant communication."
+   ],
+   "public": true,
+   "id": "exp-loop-2-0-national-level-hackathon-main-lead"
+  },
+  {
+   "when": "2026–27",
+   "title": "e-Yantra Robotics Competition, IIT Bombay",
+   "role": "Competitor, theme \"Hola The Explorer\"",
+   "kind": "Competition",
+   "state": "Completed Stage 1",
+   "points": [
+    "The theme is a multi-robot exploration challenge with three holonomic robots."
+   ],
+   "public": true,
+   "id": "exp-e-yantra-robotics-competition-iit-bombay-competitor-theme-hola-the-explorer"
+  },
+  {
+   "when": "",
+   "title": "College Robotics Club",
+   "role": "Head of Graphic Designing",
+   "kind": "Leadership",
+   "state": "",
+   "points": [
+    "Led the club's graphic design work, including visual communication and digital presence."
+   ],
+   "public": true,
+   "id": "exp-college-robotics-club-head-of-graphic-designing"
+  },
+  {
+   "when": "",
+   "title": "College Robotics Club",
+   "role": "Programming Team member",
+   "kind": "Engineering",
+   "state": "",
+   "points": [
+    "Worked on the technical side of the club's robotics activities."
+   ],
+   "public": true,
+   "id": "exp-college-robotics-club-programming-team-member"
+  },
+  {
+   "when": "Previous edition",
+   "title": "LOOP, national-level hackathon",
+   "role": "Organiser",
+   "kind": "Organising",
+   "state": "Completed",
+   "points": [
+    "Helped organise and coordinate an event with approximately 200 participants."
+   ],
+   "public": true,
+   "id": "exp-loop-national-level-hackathon-organiser"
+  },
+  {
+   "when": "",
+   "title": "RoboMania, national-level robotics event",
+   "role": "Organiser",
+   "kind": "Organising",
+   "state": "Completed",
+   "points": [
+    "Helped organise an event that featured three competitions."
+   ],
+   "public": true,
+   "id": "exp-robomania-national-level-robotics-event-organiser"
+  },
+  {
+   "when": "",
+   "title": "RoboWars",
+   "role": "Participant",
+   "kind": "Competition",
+   "state": "",
+   "points": [
+    "Took part in competitive robotics."
+   ],
+   "public": true,
+   "id": "exp-robowars-participant"
+  }
+ ]
+}

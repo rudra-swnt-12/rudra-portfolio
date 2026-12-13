@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "#person",
+   "name": "Rudra Sawant",
+   "description": "Electronics and Telecommunication student in Mumbai. I headed graphic design for my college Robotics Club and I'm leading the LOOP 2.0 hackathon.",
+   "sameAs": [
+    "https://github.com/rudra-swnt-12"
+   ],
+   "knowsAbout": [
+    "API development",
+    "Agentic systems",
+    "Computer vision",
+    "Containerisation",
+    "Data analysis",
+    "Deep learning",
+    "Developer tooling",
+    "Event-driven systems",
+    "Frontend development",
+    "Knowledge graphs and ontologies",
+    "LLM-as-a-judge",
+    "Large language models",
+    "Model Context Protocol",
+    "Model interpretability",
+    "Model quantisation",
+    "Model serving",
+    "Multi-agent systems",
+    "Observability",
+    "Retrieval-augmented generation",
+    "Synthetic data",
+    "Vector retrieval"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-ghost-cli",
+   "name": "Ghost CLI",
+   "description": "A command-line tool that watches a command, diagnoses its crash, has three model roles debate a patch and shows you the diff before applying it.",
+   "codeRepository": "https://github.com/rudra-swnt-12/ghost-cli",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Python, Typer, Rich, GitPython, Groq"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-prism",
+   "name": "Prism",
+   "description": "A pipeline that streams video frames through Kafka, runs YOLOv8 on Triton and stores vectors in Milvus so you can search with an image.",
+   "codeRepository": "https://github.com/rudra-swnt-12/prism",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Python, Apache Kafka, NVIDIA Triton, YOLOv8, Milvus, FastAPI, OpenCV, Docker"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-glassbox",
+   "name": "GlassBox",
+   "description": "A small Apple MLX experiment that extracts a direction from a model's activations and adds it back during generation without changing the weights.",
+   "codeRepository": "https://github.com/rudra-swnt-12/glassbox",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Python, Apple MLX, NumPy, Qwen2.5-1.5B-Instruct"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-llm-court",
+   "name": "LLM Court",
+   "description": "A LangGraph loop in which one model writes code, another attacks it and a judge can send it back, up to three times.",
+   "codeRepository": "https://github.com/rudra-swnt-12/llm_court",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Python, LangGraph, Groq, PostgreSQL, pgvector, Docker Compose"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-orion",
+   "name": "Orion",
+   "description": "An agent that turns an alert into hypotheses, tests them with Prometheus and Loki queries over MCP and writes a conclusion.",
+   "codeRepository": "https://github.com/rudra-swnt-12/orion",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Python, LangGraph, LlamaIndex, FastMCP, Prometheus, Loki, Grafana, FastAPI"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-llm-quantization-benchmark",
+   "name": "LLM Quantization Benchmark",
+   "description": "A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B, meant to run on an NVIDIA GPU.",
+   "codeRepository": "https://github.com/rudra-swnt-12/llm-quantization-benchmark",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "PyTorch, Transformers, bitsandbytes, pynvml"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-orbit",
+   "name": "Orbit",
+   "description": "A collaboration and project management app with chat, tasks and AI summaries.",
+   "codeRepository": "https://github.com/rudra-swnt-12/orbit",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Next.js, TypeScript, FastAPI, WebSockets, Supabase"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-generative-data-studio",
+   "name": "Generative Data Studio",
+   "description": "Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Generative_Data_Studio",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Pandas, SDV, CTGAN, ydata-profiling"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-volo",
+   "name": "VOLO",
+   "description": "YOLOv8 object detection and instance segmentation scripts.",
+   "codeRepository": "https://github.com/rudra-swnt-12/VOLO",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "PyTorch, Ultralytics, OpenCV"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-xsx",
+   "name": "XSX",
+   "description": "A loop where a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds. Syntax is judged by a model, not a compiler.",
+   "codeRepository": "https://github.com/rudra-swnt-12/xsx",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "Python, LangGraph, Chainlit"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-fr-ai",
+   "name": "Fr AI",
+   "description": "A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Fr_AI",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "OpenCV, BLIP, Ollama"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-soil-ph-vit",
+   "name": "Soil-pH-ViT",
+   "description": "Vision Transformer regression trained on synthetic imagery with random labels. It is not validated on real soil.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Soil-pH-ViT",
+   "author": {
+    "@id": "#person"
+   },
+   "keywords": "PyTorch, Vision Transformer"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-student-performance",
+   "name": "Student Performance Indicator",
+   "description": "Student score prediction project.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Student_performance_Indicator",
+   "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-churn",
+   "name": "Customer Churn Predictor",
+   "description": "Customer churn prediction project.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Customer_Churn_Predictor",
+   "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-crop-disease",
+   "name": "Crop Disease Prediction",
+   "description": "Agricultural machine learning project.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Crop-DiseasePrediction-Model",
+   "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-forest",
+   "name": "Algerian Forest Model",
+   "description": "Machine learning project on forest data.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Algerian_Forest_Model",
+   "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-waf",
+   "name": "WAF Model",
+   "description": "Web application firewall machine learning experiment.",
+   "codeRepository": "https://github.com/rudra-swnt-12/WAF_Model",
+   "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-python-course",
+   "name": "Python Course 101",
+   "description": "Beginner Python learning material.",
+   "codeRepository": "https://github.com/rudra-swnt-12/python_Course101",
+   "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "#project-misc",
+   "name": "Small games",
+   "description": "Snake, Pong and a turtle race in Python.",
+   "codeRepository": "https://github.com/rudra-swnt-12/Misc_Projs-101",
+   "author": {
+    "@id": "#person"
+   }
+  }
+ ]
+}

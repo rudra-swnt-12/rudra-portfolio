@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  rudra-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: cd rudra-mcp && uv sync && uv run ruff check . && uv run pytest -q
+      - run: cd rudra-mcp && uv run rudra-mcp check   # generated files must be committed and fresh
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: cd backend && uv sync && uv run ruff check . && uv run pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd frontend && pnpm install && pnpm typecheck && pnpm lint && pnpm parity && pnpm build

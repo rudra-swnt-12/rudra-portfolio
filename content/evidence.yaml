@@ -1,0 +1,358 @@
+# Evidence: what supports each claim, and how far it can be trusted.
+#
+# status        reviewed         a person read the source and confirmed the statement (static reading,
+#                                not run). Only reviewed records can make a "direct evidence" claim
+#               pending_review   a candidate. Shown as self-reported until reviewed
+#               self_reported    stated by Rudra, not independently verifiable
+# facts         short tags for atomic observations. Inference rules in capabilities.yaml read them
+# supports      the entities (technologies or capabilities) this record directly demonstrates
+# file_path / commit_sha   fill these in to turn a record into a permanent link. The
+#               `rudra-mcp candidates --repo slug=path` command finds likely files
+#
+# Rules for editing: never write a claim the source does not show. If something is partial,
+# say so in `limitations`. Never delete a reviewed record because a refresh failed.
+
+defaults:
+  reviewed_at: "2026-12"   # month the source was read; used when a record has no date of its own
+
+evidence:
+  # ---- Ghost CLI ---------------------------------------------------------------------------
+  - id: ev-ghost-cli-language
+    project: ghost-cli
+    type: repository_metadata
+    facts: [python-implementation]
+    supports: [python]
+    description: The tool is implemented in Python.
+    status: reviewed
+  - id: ev-ghost-cli-wrapper
+    project: ghost-cli
+    type: source_code
+    facts: [cli-process-wrapping]
+    supports: [developer-tooling]
+    description: Wraps a command and captures its error output when it fails, or reads a log file.
+    status: reviewed
+    limitations: [Patched code is not executed or tested before you apply it.]
+  - id: ev-ghost-cli-model-diagnosis
+    project: ghost-cli
+    type: source_code
+    facts: [llm-call]
+    supports: [groq, large-language-models]
+    description: Asks a model for a root cause, suspect file and line, using Groq models.
+    status: reviewed
+    limitations: [The code names some Groq models that have since been retired, so it needs updating before it will run.]
+  - id: ev-ghost-cli-debate
+    project: ghost-cli
+    type: source_code
+    facts: [debate-roles, judge-verdict]
+    supports: []
+    description: Runs one round of defence, prosecution and verdict against a written set of repair rules.
+    status: reviewed
+    limitations: [The debate is a single round., Line-level blame is not implemented yet.]
+  - id: ev-ghost-cli-approval
+    project: ghost-cli
+    type: source_code
+    facts: [human-approval]
+    supports: [developer-tooling]
+    description: Shows a diff, asks for confirmation, backs up the file and supports rollback.
+    status: reviewed
+
+  # ---- Prism -------------------------------------------------------------------------------
+  - id: ev-prism-language
+    project: prism
+    type: repository_metadata
+    facts: [python-implementation]
+    supports: [python]
+    description: The pipeline is implemented in Python.
+    status: reviewed
+  - id: ev-prism-producer
+    project: prism
+    file_path: src/prism/ingestion/producer.py
+    commit_sha: c3482849840273093c4911987c4ba07675b93f6f
+    type: source_code
+    facts: [kafka-producer]
+    supports: [apache-kafka, opencv]
+    description: A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka.
+    status: reviewed
+  - id: ev-prism-consumer
+    project: prism
+    file_path: src/prism/inference/processor.py
+    commit_sha: c3482849840273093c4911987c4ba07675b93f6f
+    type: source_code
+    facts: [kafka-consumer, triton-inference]
+    supports: [nvidia-triton, yolo, computer-vision]
+    description: A consumer runs each frame through YOLOv8 on Triton Inference Server.
+    status: reviewed
+    limitations: [A pretrained detector is used. No detector was trained here.]
+  - id: ev-prism-onnx
+    project: prism
+    type: source_code
+    facts: [onnx-export]
+    supports: [onnx]
+    description: The YOLOv8 model is exported to ONNX, which needed an opset compatibility change.
+    status: reviewed
+  - id: ev-prism-milvus
+    project: prism
+    file_path: src/prism/database/milvus_client.py
+    commit_sha: c3482849840273093c4911987c4ba07675b93f6f
+    type: source_code
+    facts: [vector-store-write]
+    supports: [milvus]
+    description: The first 8,400 values of the flattened detector output are stored as the frame's vector in Milvus (IVF_FLAT index, L2 distance).
+    status: reviewed
+    limitations: [The vector is a slice of raw detector output, not a trained image embedding., Match quality is unmeasured.]
+  - id: ev-prism-search
+    project: prism
+    file_path: src/prism/api/routes.py
+    commit_sha: c3482849840273093c4911987c4ba07675b93f6f
+    type: source_code
+    facts: [vector-query-endpoint]
+    supports: [fastapi, api-development]
+    description: A FastAPI endpoint accepts a query image and returns the closest stored frames.
+    status: reviewed
+    limitations: [Search is by image only., Returned timestamps record when a frame was ingested, not its position in the video.]
+
+  # ---- GlassBox ----------------------------------------------------------------------------
+  - id: ev-glassbox-language
+    project: glassbox
+    type: repository_metadata
+    facts: [python-implementation]
+    supports: [python]
+    description: The experiment is implemented in Python.
+    status: reviewed
+  - id: ev-glassbox-activations
+    project: glassbox
+    type: source_code
+    facts: [activation-extraction]
+    supports: [apple-mlx, qwen]
+    description: Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.
+    status: reviewed
+    limitations: [A single small model and a single layer.]
+  - id: ev-glassbox-vector
+    project: glassbox
+    type: source_code
+    facts: [difference-of-means-vector]
+    supports: []
+    description: A steering vector is built from eight pairs of true and false statements.
+    status: reviewed
+    limitations: [Eight pairs is a very small probe set., There is no quantitative evaluation.]
+  - id: ev-glassbox-wrapper
+    project: glassbox
+    type: source_code
+    facts: [steering-wrapper]
+    supports: [apple-mlx]
+    description: A wrapper layer adds the vector, scaled by a configurable coefficient, during generation.
+    status: reviewed
+    limitations: [Steering does not guarantee truthfulness or factual correctness.]
+
+  # ---- LLM Court ---------------------------------------------------------------------------
+  - id: ev-llm-court-language
+    project: llm-court
+    type: repository_metadata
+    facts: [python-implementation]
+    supports: [python]
+    description: The system is implemented in Python.
+    status: reviewed
+  - id: ev-llm-court-graph
+    project: llm-court
+    type: source_code
+    facts: [agent-graph, debate-roles, judge-verdict, revision-loop]
+    supports: [langgraph]
+    description: A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.
+    status: reviewed
+    limitations: [The judge is a model. A pass is not proof that the code is correct.]
+  - id: ev-llm-court-vision
+    project: llm-court
+    type: source_code
+    facts: [vision-model-call]
+    supports: [large-language-models]
+    description: An optional investigator step reads a screenshot with a vision model.
+    status: reviewed
+    limitations: [Some configured Groq models have since been retired.]
+  - id: ev-llm-court-pgvector
+    project: llm-court
+    type: source_code
+    facts: [retrieval-code-unrouted]
+    supports: []
+    description: Code for retrieving similar past cases from PostgreSQL with pgvector.
+    status: reviewed
+    limitations: [The retrieval node is defined but the current graph never routes to it, so it does not run. It is therefore not counted as evidence for pgvector or PostgreSQL.]
+
+  # ---- Orion -------------------------------------------------------------------------------
+  - id: ev-orion-language
+    project: orion
+    type: repository_metadata
+    facts: [python-implementation]
+    supports: [python]
+    description: The agent is implemented in Python.
+    status: reviewed
+  - id: ev-orion-pipeline
+    project: orion
+    file_path: src/agent/graph.py
+    commit_sha: 9b0ec2de9290cfb87af43251a618a14a55bb3f3a
+    type: source_code
+    facts: [agent-graph, llm-synthesis]
+    supports: [langgraph]
+    description: A three-step LangGraph pipeline of expand, evaluate and synthesise.
+    status: reviewed
+  - id: ev-orion-retrieval
+    project: orion
+    file_path: src/brain/engine.py
+    commit_sha: 9b0ec2de9290cfb87af43251a618a14a55bb3f3a
+    type: source_code
+    facts: [retrieval-over-kb]
+    supports: [llamaindex]
+    description: Retrieval over a small knowledge base of runbooks and postmortems with LlamaIndex.
+    status: reviewed
+    limitations: [The knowledge base is small.]
+  - id: ev-orion-mcp
+    project: orion
+    file_path: mcp_servers/mcp_prometheus.py
+    commit_sha: 9b0ec2de9290cfb87af43251a618a14a55bb3f3a
+    type: source_code
+    facts: [mcp-tool-calls, parallel-tool-calls]
+    supports: [fastmcp, model-context-protocol, prometheus, loki, observability]
+    description: MCP servers for Prometheus and Loki, with tool calls run in parallel.
+    status: reviewed
+    limitations: [It runs against a simulated system and is not production incident-management experience., Root-cause accuracy has not been evaluated.]
+  - id: ev-orion-sandbox
+    project: orion
+    type: configuration
+    facts: [compose-sandbox]
+    supports: [docker-compose, docker, containerization]
+    description: A Docker Compose sandbox with a fake application.
+    status: reviewed
+
+  # ---- Smaller projects --------------------------------------------------------------------
+  - id: ev-quantization-benchmark
+    project: llm-quantization-benchmark
+    type: source_code
+    facts: [quantization-benchmark-script]
+    supports: [model-quantization, bitsandbytes]
+    description: A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B.
+    status: reviewed
+    limitations: [It is written to run on an NVIDIA GPU., Measured results are not reported on this site.]
+  - id: ev-generative-data-studio
+    project: generative-data-studio
+    type: source_code
+    facts: [synthetic-data-tools]
+    supports: [synthetic-data, data-analysis, sdv, ctgan, pandas, ydata-profiling]
+    description: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.
+    status: reviewed
+    limitations: [The quality review is written by a model. It is not a statistical validation.]
+  - id: ev-volo
+    project: volo
+    type: source_code
+    facts: [yolo-scripts]
+    supports: [computer-vision, yolo, ultralytics]
+    description: YOLOv8 object detection and instance segmentation scripts.
+    status: reviewed
+    limitations: [Demonstration scripts.]
+  - id: ev-xsx
+    project: xsx
+    type: source_code
+    facts: [judge-verdict, revision-loop, prompt-optimisation]
+    supports: [langgraph, llm-as-a-judge]
+    description: A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.
+    status: reviewed
+    limitations: [Syntax is judged by a model, not a compiler.]
+  - id: ev-fr-ai
+    project: fr-ai
+    type: source_code
+    facts: [local-model-call]
+    supports: [ollama, blip, computer-vision]
+    description: A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.
+    status: reviewed
+    limitations: [Experimental.]
+  - id: ev-soil-ph-vit
+    project: soil-ph-vit
+    type: source_code
+    facts: [vit-training]
+    supports: [vision-transformers, pytorch, deep-learning]
+    description: Vision Transformer regression trained on synthetic imagery.
+    status: reviewed
+    limitations: [The labels are random and the imagery is synthetic., It is not validated on real soil.]
+
+  # ---- This website ------------------------------------------------------------------------
+  - id: ev-portfolio-frontend
+    project: null
+    type: source_code
+    source_note: This website's own source code
+    facts: [web-frontend]
+    supports: [next-js, react, typescript, tailwind-css, frontend-development]
+    description: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files.
+    status: reviewed
+  - id: ev-portfolio-backend
+    project: null
+    type: source_code
+    source_note: This website's own source code
+    facts: [api-service]
+    supports: [fastapi, api-development, python]
+    description: The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests.
+    status: reviewed
+    limitations: [Not yet checked against a live model API.]
+
+  - id: ev-portfolio-rudra-mcp
+    project: null
+    type: source_code
+    source_note: This website's own source code (rudra-mcp/)
+    facts: [knowledge-graph-build, mcp-server]
+    supports: [knowledge-graphs, model-context-protocol, fastmcp]
+    description: A typed knowledge graph of this portfolio is generated from the content files, with an explainable rule engine and a read-only MCP server, covered by tests.
+    status: reviewed
+    limitations: [One person's portfolio only. It has not been used with other data., Tested with the official MCP Python SDK client only.]
+
+  # ---- Candidates: repository descriptions only, not yet reviewed ---------------------------
+  - {id: ev-orbit-description, project: orbit, type: repository_description, facts: [], supports: [next-js, typescript, fastapi, websockets, supabase, full-stack-development], description: "A collaboration and project management app with chat, tasks and AI summaries.", status: pending_review}
+  - {id: ev-student-performance-description, project: student-performance, type: repository_description, facts: [], supports: [machine-learning], description: Student score prediction project., status: pending_review}
+  - {id: ev-churn-description, project: churn, type: repository_description, facts: [], supports: [machine-learning], description: Customer churn prediction project., status: pending_review}
+  - {id: ev-crop-disease-description, project: crop-disease, type: repository_description, facts: [], supports: [machine-learning], description: Agricultural machine learning project., status: pending_review}
+  - {id: ev-forest-description, project: forest, type: repository_description, facts: [], supports: [machine-learning], description: Machine learning project on forest data., status: pending_review}
+  - {id: ev-waf-description, project: waf, type: repository_description, facts: [], supports: [machine-learning], description: Web application firewall machine learning experiment., status: pending_review}
+
+# Self-reported experience. Each record is tied to a public entry in site.yaml by "title | role".
+# If that entry is made private or removed, the record disappears from every output.
+experience_evidence:
+  - id: ev-exp-robotics-design
+    experience: "College Robotics Club | Head of Graphic Designing"
+    supports: [graphic-design, visual-communication]
+    description: Led the club's graphic design work, including visual communication and digital presence.
+    limitations: [No design artefacts are published on this site yet.]
+  - id: ev-exp-robotics-programming
+    experience: "College Robotics Club | Programming Team member"
+    supports: [robotics]
+    description: Worked on the technical side of the club's robotics activities.
+    limitations: [Individual contributions are not itemised.]
+  - id: ev-exp-eyantra
+    experience: "e-Yantra Robotics Competition, IIT Bombay | Competitor, theme \"Hola The Explorer\""
+    supports: [robotics]
+    description: Competed in a multi-robot exploration challenge with three holonomic robots.
+    limitations: [Stage 1 is the furthest stage completed.]
+  - id: ev-exp-robowars
+    experience: "RoboWars | Participant"
+    supports: [robotics]
+    description: Took part in competitive robotics.
+  - id: ev-exp-loop2
+    experience: "LOOP 2.0, national-level hackathon | Main Lead"
+    supports: [leadership-and-organising, event-organisation]
+    description: Leading the technical, social media, event management and sponsorship teams.
+    limitations: [The event has not taken place yet.]
+  - id: ev-exp-loop
+    experience: "LOOP, national-level hackathon | Organiser"
+    supports: [event-organisation]
+    description: Helped organise and coordinate an event with approximately 200 participants.
+  - id: ev-exp-robomania
+    experience: "RoboMania, national-level robotics event | Organiser"
+    supports: [event-organisation]
+    description: Helped organise an event that featured three competitions.
+
+# What each public "Currently exploring" entry means in terms of capabilities.
+# Entries that are private in site.yaml are skipped automatically.
+exploring_map:
+  - title: Data structures and algorithms in C++
+    supports: [c-plus-plus]
+  - title: Deploying and optimising intelligent systems
+    supports: [inference-optimization, model-serving, distributed-inference, mlops]
+  - title: Neural-symbolic guardrails and ontological RAG
+    supports: [knowledge-graphs, retrieval-augmented-generation]
+  - title: Active behavioural verification for a ground vehicle
+    supports: [robotics]

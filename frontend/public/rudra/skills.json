@@ -1,0 +1,1621 @@
+{
+ "schema_version": "1.0",
+ "classes": [
+  {
+   "id": "direct_evidence",
+   "label": "Direct evidence",
+   "meaning": "Reviewed source code or an artefact shows this was implemented."
+  },
+  {
+   "id": "inferred",
+   "label": "Inferred capability",
+   "meaning": "Follows from several reviewed pieces of evidence under an explicit rule."
+  },
+  {
+   "id": "transferable",
+   "label": "Transferable capability",
+   "meaning": "Related work exists, but nothing demonstrates this exact thing."
+  },
+  {
+   "id": "self_reported",
+   "label": "Self-reported",
+   "meaning": "Stated by Rudra or listed in a project, with no reviewed implementation."
+  },
+  {
+   "id": "exploring",
+   "label": "Exploring",
+   "meaning": "Currently being studied. Not yet used in a finished project."
+  },
+  {
+   "id": "not_established",
+   "label": "Not established",
+   "meaning": "The portfolio contains no evidence for this."
+  }
+ ],
+ "groups": [
+  {
+   "group": "AI and machine learning",
+   "items": [
+    {
+     "label": "PyTorch",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-soil-ph-vit"
+     ],
+     "projects": [
+      "soil-ph-vit"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Soil-pH-ViT: Vision Transformer regression trained on synthetic imagery."
+     ],
+     "limitations": [
+      "The labels are random and the imagery is synthetic.",
+      "It is not validated on real soil."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "llm-quantization-benchmark",
+      "volo",
+      "soil-ph-vit"
+     ],
+     "areas": [
+      "Deep learning"
+     ],
+     "entities": [
+      "pytorch"
+     ]
+    },
+    {
+     "label": "TensorFlow",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Deep learning"
+     ],
+     "entities": [
+      "tensorflow"
+     ]
+    },
+    {
+     "label": "Keras",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Deep learning"
+     ],
+     "entities": [
+      "keras"
+     ]
+    },
+    {
+     "label": "scikit-learn",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Machine learning"
+     ],
+     "entities": [
+      "scikit-learn"
+     ]
+    },
+    {
+     "label": "OpenCV",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-prism-producer"
+     ],
+     "projects": [
+      "prism"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Prism: A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism",
+      "volo",
+      "fr-ai"
+     ],
+     "areas": [
+      "Computer vision"
+     ],
+     "entities": [
+      "opencv"
+     ]
+    },
+    {
+     "label": "Transformers",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [
+      "llm-quantization-benchmark"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Listed in the stack of LLM Quantization Benchmark. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "llm-quantization-benchmark"
+     ],
+     "areas": [
+      "Natural language processing",
+      "Deep learning"
+     ],
+     "entities": [
+      "transformers"
+     ]
+    },
+    {
+     "label": "YOLO",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-prism-consumer",
+      "ev-volo"
+     ],
+     "projects": [
+      "prism",
+      "volo"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Prism: A consumer runs each frame through YOLOv8 on Triton Inference Server.",
+      "VOLO: YOLOv8 object detection and instance segmentation scripts."
+     ],
+     "limitations": [
+      "A pretrained detector is used. No detector was trained here.",
+      "Demonstration scripts."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism"
+     ],
+     "areas": [
+      "Computer vision"
+     ],
+     "entities": [
+      "yolo"
+     ]
+    },
+    {
+     "label": "Vision Transformers",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-soil-ph-vit"
+     ],
+     "projects": [
+      "soil-ph-vit"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Soil-pH-ViT: Vision Transformer regression trained on synthetic imagery."
+     ],
+     "limitations": [
+      "The labels are random and the imagery is synthetic.",
+      "It is not validated on real soil."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "soil-ph-vit"
+     ],
+     "areas": [
+      "Computer vision",
+      "Deep learning"
+     ],
+     "entities": [
+      "vision-transformers"
+     ]
+    },
+    {
+     "label": "MLX",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-glassbox-activations",
+      "ev-glassbox-wrapper"
+     ],
+     "projects": [
+      "glassbox"
+     ],
+     "rules": [],
+     "reasoning": [
+      "GlassBox: Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.",
+      "GlassBox: A wrapper layer adds the vector, scaled by a configurable coefficient, during generation."
+     ],
+     "limitations": [
+      "A single small model and a single layer.",
+      "Steering does not guarantee truthfulness or factual correctness."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "glassbox"
+     ],
+     "areas": [
+      "Deep learning"
+     ],
+     "entities": [
+      "apple-mlx"
+     ]
+    },
+    {
+     "label": "LLM inference and quantization",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-quantization-benchmark"
+     ],
+     "projects": [
+      "llm-quantization-benchmark"
+     ],
+     "rules": [],
+     "reasoning": [
+      "LLM Quantization Benchmark: A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B."
+     ],
+     "limitations": [
+      "It is written to run on an NVIDIA GPU.",
+      "Measured results are not reported on this site."
+     ],
+     "related": [
+      {
+       "id": "bitsandbytes",
+       "label": "bitsandbytes",
+       "relation": "tool in this area",
+       "projects": [
+        "llm-quantization-benchmark"
+       ]
+      }
+     ],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "model-quantization",
+      "inference-optimization"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Generative and agentic AI",
+   "items": [
+    {
+     "label": "LangGraph",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-llm-court-graph",
+      "ev-orion-pipeline",
+      "ev-xsx"
+     ],
+     "projects": [
+      "llm-court",
+      "orion",
+      "xsx"
+     ],
+     "rules": [],
+     "reasoning": [
+      "LLM Court: A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.",
+      "Orion: A three-step LangGraph pipeline of expand, evaluate and synthesise.",
+      "XSX: A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds."
+     ],
+     "limitations": [
+      "The judge is a model. A pass is not proof that the code is correct.",
+      "Syntax is judged by a model",
+      "not a compiler."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "llm-court",
+      "orion",
+      "xsx"
+     ],
+     "areas": [
+      "Agentic systems"
+     ],
+     "entities": [
+      "langgraph"
+     ]
+    },
+    {
+     "label": "LangChain",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Agentic systems",
+      "Large language models"
+     ],
+     "entities": [
+      "langchain"
+     ]
+    },
+    {
+     "label": "RAG",
+     "classification": "inferred",
+     "classification_label": "Inferred capability",
+     "evidence": [
+      "ev-orion-pipeline",
+      "ev-orion-retrieval"
+     ],
+     "projects": [
+      "orion"
+     ],
+     "rules": [
+      "rule-rag"
+     ],
+     "reasoning": [
+      "Rule rag fired in Orion. Documents are retrieved from a knowledge base and passed to a model that writes the conclusion."
+     ],
+     "limitations": [
+      "The knowledge base is small and retrieval quality was not evaluated.",
+      "The knowledge base is small."
+     ],
+     "related": [
+      {
+       "id": "llamaindex",
+       "label": "LlamaIndex",
+       "relation": "tool in this area",
+       "projects": [
+        "orion"
+       ]
+      },
+      {
+       "id": "knowledge-graphs",
+       "label": "Knowledge graphs and ontologies",
+       "relation": "related term",
+       "projects": []
+      },
+      {
+       "id": "vector-retrieval",
+       "label": "Vector retrieval",
+       "relation": "related term",
+       "projects": [
+        "prism"
+       ]
+      }
+     ],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "retrieval-augmented-generation"
+     ]
+    },
+    {
+     "label": "MCP",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-orion-mcp",
+      "ev-portfolio-rudra-mcp"
+     ],
+     "projects": [
+      "orion"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Orion: MCP servers for Prometheus and Loki, with tool calls run in parallel.",
+      "This website's own source code (rudra-mcp/): A typed knowledge graph of this portfolio is generated from the content files, with an explainable rule engine and a read-only MCP server, covered by tests."
+     ],
+     "limitations": [
+      "It runs against a simulated system and is not production incident-management experience.",
+      "Root-cause accuracy has not been evaluated.",
+      "One person's portfolio only. It has not been used with other data.",
+      "Tested with the official MCP Python SDK client only."
+     ],
+     "related": [
+      {
+       "id": "fastmcp",
+       "label": "FastMCP",
+       "relation": "tool in this area",
+       "projects": [
+        "orion"
+       ]
+      }
+     ],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "model-context-protocol"
+     ]
+    },
+    {
+     "label": "Tree of Thoughts",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Agentic systems"
+     ],
+     "entities": [
+      "tree-of-thoughts"
+     ]
+    },
+    {
+     "label": "Multi-agent architectures",
+     "classification": "inferred",
+     "classification_label": "Inferred capability",
+     "evidence": [
+      "ev-ghost-cli-debate",
+      "ev-llm-court-graph"
+     ],
+     "projects": [
+      "ghost-cli",
+      "llm-court"
+     ],
+     "rules": [
+      "rule-multi-agent-review"
+     ],
+     "reasoning": [
+      "Rule multi-agent-review fired in Ghost CLI. Separate model roles argue for and against an output and a judge role rules on it.",
+      "Rule multi-agent-review fired in LLM Court. Separate model roles argue for and against an output and a judge role rules on it."
+     ],
+     "limitations": [
+      "The roles are prompts to a model. There is no measurement of whether the debate improves results.",
+      "The debate is a single round.",
+      "Line-level blame is not implemented yet.",
+      "The judge is a model. A pass is not proof that the code is correct."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "multi-agent-systems"
+     ]
+    },
+    {
+     "label": "LLM-as-a-Judge",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-xsx",
+      "ev-ghost-cli-debate",
+      "ev-llm-court-graph"
+     ],
+     "projects": [
+      "xsx",
+      "ghost-cli",
+      "llm-court"
+     ],
+     "rules": [
+      "rule-multi-agent-review"
+     ],
+     "reasoning": [
+      "XSX: A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.",
+      "Rule multi-agent-review fired in Ghost CLI. Separate model roles argue for and against an output and a judge role rules on it.",
+      "Rule multi-agent-review fired in LLM Court. Separate model roles argue for and against an output and a judge role rules on it."
+     ],
+     "limitations": [
+      "Syntax is judged by a model",
+      "not a compiler.",
+      "The roles are prompts to a model. There is no measurement of whether the debate improves results.",
+      "The debate is a single round.",
+      "Line-level blame is not implemented yet.",
+      "The judge is a model. A pass is not proof that the code is correct."
+     ],
+     "related": [
+      {
+       "id": "agentic-systems",
+       "label": "Agentic systems",
+       "relation": "related term",
+       "projects": [
+        "llm-court",
+        "orion"
+       ]
+      }
+     ],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "llm-as-a-judge"
+     ]
+    },
+    {
+     "label": "Vector databases",
+     "classification": "inferred",
+     "classification_label": "Inferred capability",
+     "evidence": [
+      "ev-prism-milvus",
+      "ev-prism-search"
+     ],
+     "projects": [
+      "prism"
+     ],
+     "rules": [
+      "rule-vector-retrieval"
+     ],
+     "reasoning": [
+      "Rule vector-retrieval fired in Prism. Vectors are written to an index and an API queries that index for the nearest matches."
+     ],
+     "limitations": [
+      "Retrieval quality was never measured.",
+      "The vector is a slice of raw detector output",
+      "not a trained image embedding.",
+      "Match quality is unmeasured.",
+      "Search is by image only.",
+      "Returned timestamps record when a frame was ingested",
+      "not its position in the video."
+     ],
+     "related": [
+      {
+       "id": "milvus",
+       "label": "Milvus",
+       "relation": "tool in this area",
+       "projects": [
+        "prism"
+       ]
+      },
+      {
+       "id": "retrieval-augmented-generation",
+       "label": "Retrieval-augmented generation",
+       "relation": "related term",
+       "projects": [
+        "orion"
+       ]
+      }
+     ],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "vector-retrieval"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Backend and infrastructure",
+   "items": [
+    {
+     "label": "FastAPI",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-prism-search",
+      "ev-portfolio-backend"
+     ],
+     "projects": [
+      "prism"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Prism: A FastAPI endpoint accepts a query image and returns the closest stored frames.",
+      "This website's own source code: The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests."
+     ],
+     "limitations": [
+      "Search is by image only.",
+      "Returned timestamps record when a frame was ingested",
+      "not its position in the video.",
+      "Not yet checked against a live model API."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism",
+      "orion",
+      "orbit"
+     ],
+     "areas": [
+      "API development"
+     ],
+     "entities": [
+      "fastapi"
+     ]
+    },
+    {
+     "label": "Docker",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-orion-sandbox"
+     ],
+     "projects": [
+      "orion"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Orion: A Docker Compose sandbox with a fake application."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism"
+     ],
+     "areas": [
+      "Containerisation"
+     ],
+     "entities": [
+      "docker"
+     ]
+    },
+    {
+     "label": "PostgreSQL",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [
+      "llm-court"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Listed in the stack of LLM Court. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "llm-court"
+     ],
+     "areas": [],
+     "entities": [
+      "postgresql"
+     ]
+    },
+    {
+     "label": "pgvector",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [
+      "llm-court"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Listed in the stack of LLM Court. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "llm-court"
+     ],
+     "areas": [
+      "Vector retrieval"
+     ],
+     "entities": [
+      "pgvector"
+     ]
+    },
+    {
+     "label": "Kafka",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-prism-producer"
+     ],
+     "projects": [
+      "prism"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Prism: A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism"
+     ],
+     "areas": [
+      "Event-driven systems"
+     ],
+     "entities": [
+      "apache-kafka"
+     ]
+    },
+    {
+     "label": "Milvus",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-prism-milvus"
+     ],
+     "projects": [
+      "prism"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Prism: The first 8,400 values of the flattened detector output are stored as the frame's vector in Milvus (IVF_FLAT index, L2 distance)."
+     ],
+     "limitations": [
+      "The vector is a slice of raw detector output",
+      "not a trained image embedding.",
+      "Match quality is unmeasured."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism"
+     ],
+     "areas": [
+      "Vector retrieval"
+     ],
+     "entities": [
+      "milvus"
+     ]
+    },
+    {
+     "label": "NVIDIA Triton",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-prism-consumer"
+     ],
+     "projects": [
+      "prism"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Prism: A consumer runs each frame through YOLOv8 on Triton Inference Server."
+     ],
+     "limitations": [
+      "A pretrained detector is used. No detector was trained here."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "prism"
+     ],
+     "areas": [
+      "Model serving"
+     ],
+     "entities": [
+      "nvidia-triton"
+     ]
+    },
+    {
+     "label": "Prometheus",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-orion-mcp"
+     ],
+     "projects": [
+      "orion"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Orion: MCP servers for Prometheus and Loki, with tool calls run in parallel."
+     ],
+     "limitations": [
+      "It runs against a simulated system and is not production incident-management experience.",
+      "Root-cause accuracy has not been evaluated."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "orion"
+     ],
+     "areas": [
+      "Observability"
+     ],
+     "entities": [
+      "prometheus"
+     ]
+    },
+    {
+     "label": "Loki",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-orion-mcp"
+     ],
+     "projects": [
+      "orion"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Orion: MCP servers for Prometheus and Loki, with tool calls run in parallel."
+     ],
+     "limitations": [
+      "It runs against a simulated system and is not production incident-management experience.",
+      "Root-cause accuracy has not been evaluated."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "orion"
+     ],
+     "areas": [
+      "Observability"
+     ],
+     "entities": [
+      "loki"
+     ]
+    },
+    {
+     "label": "Grafana",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [
+      "orion"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Listed in the stack of Orion. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "orion"
+     ],
+     "areas": [
+      "Observability"
+     ],
+     "entities": [
+      "grafana"
+     ]
+    },
+    {
+     "label": "WebSockets",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [
+      "ev-orbit-description"
+     ],
+     "projects": [
+      "orbit"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Orbit: A collaboration and project management app with chat, tasks and AI summaries.",
+      "Listed in the stack of Orbit. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "orbit"
+     ],
+     "areas": [
+      "Real-time communication"
+     ],
+     "entities": [
+      "websockets"
+     ]
+    },
+    {
+     "label": "Supabase",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [
+      "ev-orbit-description"
+     ],
+     "projects": [
+      "orbit"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Orbit: A collaboration and project management app with chat, tasks and AI summaries.",
+      "Listed in the stack of Orbit. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "orbit"
+     ],
+     "areas": [],
+     "entities": [
+      "supabase"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Languages",
+   "items": [
+    {
+     "label": "Python",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-ghost-cli-language",
+      "ev-prism-language",
+      "ev-glassbox-language",
+      "ev-llm-court-language",
+      "ev-orion-language",
+      "ev-portfolio-backend"
+     ],
+     "projects": [
+      "ghost-cli",
+      "prism",
+      "glassbox",
+      "llm-court",
+      "orion"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Ghost CLI: The tool is implemented in Python.",
+      "Prism: The pipeline is implemented in Python.",
+      "GlassBox: The experiment is implemented in Python.",
+      "LLM Court: The system is implemented in Python.",
+      "Orion: The agent is implemented in Python.",
+      "This website's own source code: The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests."
+     ],
+     "limitations": [
+      "Not yet checked against a live model API."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "ghost-cli",
+      "prism",
+      "glassbox",
+      "llm-court",
+      "orion",
+      "xsx"
+     ],
+     "areas": [],
+     "entities": [
+      "python"
+     ]
+    },
+    {
+     "label": "C++",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [
+      "exploring"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "c-plus-plus"
+     ]
+    },
+    {
+     "label": "C",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "c-language"
+     ]
+    },
+    {
+     "label": "JavaScript",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "javascript"
+     ]
+    },
+    {
+     "label": "TypeScript",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-portfolio-frontend"
+     ],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "This website's own source code: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "orbit"
+     ],
+     "areas": [],
+     "entities": [
+      "typescript"
+     ]
+    },
+    {
+     "label": "Bash",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "bash"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Data science",
+   "items": [
+    {
+     "label": "Pandas",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-generative-data-studio"
+     ],
+     "projects": [
+      "generative-data-studio"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Generative Data Studio: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review."
+     ],
+     "limitations": [
+      "The quality review is written by a model. It is not a statistical validation."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "generative-data-studio"
+     ],
+     "areas": [
+      "Data analysis"
+     ],
+     "entities": [
+      "pandas"
+     ]
+    },
+    {
+     "label": "NumPy",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [
+      "glassbox"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Listed in the stack of GlassBox. No reviewed evidence of how it is used."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [
+      "glassbox"
+     ],
+     "areas": [
+      "Data analysis"
+     ],
+     "entities": [
+      "numpy"
+     ]
+    },
+    {
+     "label": "Matplotlib",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Data analysis"
+     ],
+     "entities": [
+      "matplotlib"
+     ]
+    },
+    {
+     "label": "Plotly",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Data analysis"
+     ],
+     "entities": [
+      "plotly"
+     ]
+    },
+    {
+     "label": "SDV",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-generative-data-studio"
+     ],
+     "projects": [
+      "generative-data-studio"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Generative Data Studio: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review."
+     ],
+     "limitations": [
+      "The quality review is written by a model. It is not a statistical validation."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "generative-data-studio"
+     ],
+     "areas": [
+      "Synthetic data"
+     ],
+     "entities": [
+      "sdv"
+     ]
+    },
+    {
+     "label": "CTGAN",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-generative-data-studio"
+     ],
+     "projects": [
+      "generative-data-studio"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Generative Data Studio: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review."
+     ],
+     "limitations": [
+      "The quality review is written by a model. It is not a statistical validation."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "generative-data-studio"
+     ],
+     "areas": [
+      "Synthetic data"
+     ],
+     "entities": [
+      "ctgan"
+     ]
+    },
+    {
+     "label": "ydata-profiling",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-generative-data-studio"
+     ],
+     "projects": [
+      "generative-data-studio"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Generative Data Studio: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review."
+     ],
+     "limitations": [
+      "The quality review is written by a model. It is not a statistical validation."
+     ],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "generative-data-studio"
+     ],
+     "areas": [
+      "Data analysis"
+     ],
+     "entities": [
+      "ydata-profiling"
+     ]
+    },
+    {
+     "label": "Statistical analysis",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-generative-data-studio"
+     ],
+     "projects": [
+      "generative-data-studio"
+     ],
+     "rules": [],
+     "reasoning": [
+      "Generative Data Studio: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review."
+     ],
+     "limitations": [
+      "The quality review is written by a model. It is not a statistical validation."
+     ],
+     "related": [
+      {
+       "id": "pandas",
+       "label": "Pandas",
+       "relation": "tool in this area",
+       "projects": [
+        "generative-data-studio"
+       ]
+      },
+      {
+       "id": "ydata-profiling",
+       "label": "ydata-profiling",
+       "relation": "tool in this area",
+       "projects": [
+        "generative-data-studio"
+       ]
+      }
+     ],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [],
+     "entities": [
+      "data-analysis"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Design and frontend",
+   "items": [
+    {
+     "label": "Figma",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Interface design",
+      "Graphic design"
+     ],
+     "entities": [
+      "figma"
+     ]
+    },
+    {
+     "label": "Canva",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Graphic design"
+     ],
+     "entities": [
+      "canva"
+     ]
+    },
+    {
+     "label": "Adobe Illustrator",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Graphic design"
+     ],
+     "entities": [
+      "adobe-illustrator"
+     ]
+    },
+    {
+     "label": "React",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-portfolio-frontend"
+     ],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "This website's own source code: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [
+      "Frontend development"
+     ],
+     "entities": [
+      "react"
+     ]
+    },
+    {
+     "label": "Next.js",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-portfolio-frontend"
+     ],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "This website's own source code: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [
+      "orbit"
+     ],
+     "areas": [
+      "Frontend development"
+     ],
+     "entities": [
+      "next-js"
+     ]
+    },
+    {
+     "label": "Tailwind CSS",
+     "classification": "direct_evidence",
+     "classification_label": "Direct evidence",
+     "evidence": [
+      "ev-portfolio-frontend"
+     ],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "This website's own source code: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+     ],
+     "limitations": [],
+     "related": [],
+     "also": [
+      "self_reported"
+     ],
+     "declared_in": [],
+     "areas": [
+      "Frontend development"
+     ],
+     "entities": [
+      "tailwind-css"
+     ]
+    },
+    {
+     "label": "Framer Motion",
+     "classification": "self_reported",
+     "classification_label": "Self-reported",
+     "evidence": [],
+     "projects": [],
+     "rules": [],
+     "reasoning": [
+      "Listed under skills. No project evidence has been reviewed."
+     ],
+     "limitations": [
+      "Self-reported. No reviewed implementation evidence."
+     ],
+     "related": [],
+     "also": [],
+     "declared_in": [],
+     "areas": [
+      "Frontend development"
+     ],
+     "entities": [
+      "framer-motion"
+     ]
+    }
+   ]
+  }
+ ]
+}

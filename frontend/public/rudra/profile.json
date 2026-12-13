@@ -1,0 +1,62 @@
+{
+ "schema_version": "1.0",
+ "person": {
+  "name": "Rudra Sawant",
+  "headline": "I build AI that has to defend its answers.",
+  "subline": "Multi-agent debate, video pipelines, and the visuals for the events I run.",
+  "intro": "Electronics and Telecommunication student in Mumbai. I headed graphic design for my college Robotics Club and I'm leading the LOOP 2.0 hackathon.",
+  "about": [
+   {
+    "title": "Who I am",
+    "body": "A B.E. Electronics and Telecommunication Engineering student at Bharati Vidyapeeth College of Engineering, Navi Mumbai (University of Mumbai). My interest is in how machines reason, learn, represent knowledge and make decisions."
+   },
+   {
+    "title": "How I build",
+    "body": "I prefer projects that solve a real problem and have technical depth over thin wrappers around a model API. I care about the whole system: how data moves, where it fails, and what can honestly be claimed about it."
+   },
+   {
+    "title": "Why design matters to me",
+    "body": "I headed graphic design in my college Robotics Club while also being on its programming team. Explaining a system clearly and making it work are two parts of the same job."
+   }
+  ],
+  "contact": {
+   "github": "https://github.com/rudra-swnt-12"
+  }
+ },
+ "classes": [
+  {
+   "id": "direct_evidence",
+   "label": "Direct evidence",
+   "meaning": "Reviewed source code or an artefact shows this was implemented."
+  },
+  {
+   "id": "inferred",
+   "label": "Inferred capability",
+   "meaning": "Follows from several reviewed pieces of evidence under an explicit rule."
+  },
+  {
+   "id": "transferable",
+   "label": "Transferable capability",
+   "meaning": "Related work exists, but nothing demonstrates this exact thing."
+  },
+  {
+   "id": "self_reported",
+   "label": "Self-reported",
+   "meaning": "Stated by Rudra or listed in a project, with no reviewed implementation."
+  },
+  {
+   "id": "exploring",
+   "label": "Exploring",
+   "meaning": "Currently being studied. Not yet used in a finished project."
+  },
+  {
+   "id": "not_established",
+   "label": "Not established",
+   "meaning": "The portfolio contains no evidence for this."
+  }
+ ],
+ "standing_limitations": [
+  "All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.",
+  "Years of experience, degrees and similar eligibility conditions are listed but not assessed."
+ ]
+}

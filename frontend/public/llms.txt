@@ -1,0 +1,25 @@
+# Rudra Sawant
+
+> Electronics and Telecommunication student in Mumbai. I headed graphic design for my college Robotics Club and I'm leading the LOOP 2.0 hackathon.
+
+Everything here is generated from the portfolio's content files. Claims are classified by how well they are evidenced: direct evidence, inferred capability, transferable capability, self-reported, exploring, or not established. These are categories, not scores. Read the limitations before relying on any claim.
+
+## Structured data
+
+- [Profile](/rudra/profile.json)
+- [Projects](/rudra/projects.json)
+- [Skills with evidence](/rudra/skills.json)
+- [Capabilities and technologies](/rudra/capabilities.json)
+- [Evidence records](/rudra/evidence.json)
+- [Experience](/rudra/experience.json)
+- [Knowledge graph](/rudra/knowledge-graph.json)
+- [schema.org JSON-LD](/rudra/graph.jsonld)
+- [Full text version](/llms-full.txt)
+
+## Pages
+
+- [Match a job description](/intelligence/match)
+- [Knowledge graph explorer](/intelligence/graph)
+- [Evidence explorer](/intelligence/evidence)
+- [Agent access (MCP)](/intelligence/connect)
+

@@ -1,0 +1,201 @@
+# category: engineering | experiments      tier: featured | lineage | more | archive
+# Descriptions were checked against the source code in December 2026 (static reading, not run).
+projects:
+  - slug: ghost-cli
+    name: Ghost CLI
+    tagline: Diagnose a crash, argue about the fix
+    category: engineering
+    tier: featured
+    status: Prototype, needs model updates to run
+    repo: https://github.com/rudra-swnt-12/ghost-cli
+    accent: coral
+    summary: A command-line tool that watches a command, diagnoses its crash, has three model roles debate a patch and shows you the diff before applying it.
+    problem: A model's first suggested fix often deletes logic or hides the error.
+    approach: Check each patch against written rules, using a defence, a prosecutor and a judge, and keep a person in control of the change.
+    flow: [Run command, Diagnose trace, Git history, Defence, Prosecutor, Judge, You approve]
+    implemented:
+      - Wraps a command and captures its error output when it fails, or reads a log file.
+      - Asks a model for a root cause, suspect file and line.
+      - Measures how often the file has changed and who has changed it most.
+      - Runs one round of defence, prosecution and verdict against a written set of repair rules.
+      - Shows a diff, asks for confirmation, backs up the file and supports rollback.
+    challenges:
+      - Writing repair rules that forbid placeholder fixes, silent exception handling and deleted logic.
+    limits:
+      - Patched code is not executed or tested before you apply it.
+      - The debate is a single round, and line-level blame is not implemented yet.
+      - The code names some Groq models that have since been retired, so it needs updating before it will run.
+    stack: [Python, Typer, Rich, GitPython, Groq]
+    related: [llm-court, orion]
+    public: true
+
+  - slug: prism
+    name: Prism
+    tagline: Search video by example frame
+    category: engineering
+    tier: featured
+    status: Prototype
+    repo: https://github.com/rudra-swnt-12/prism
+    accent: lime
+    summary: A pipeline that streams video frames through Kafka, runs YOLOv8 on Triton and stores vectors in Milvus so you can search with an image.
+    problem: Finding a moment in CCTV or archive footage usually means watching it.
+    approach: Turn every frame into a vector once, then find the stored frames closest to a query image.
+    flow: [Video source, Kafka, YOLOv8 on Triton, Milvus, FastAPI search]
+    implemented:
+      - A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka.
+      - A consumer runs each frame through YOLOv8 on Triton Inference Server.
+      - The first 8,400 values of the flattened detector output are stored as the frame's vector in Milvus (IVF_FLAT index, L2 distance).
+      - A FastAPI endpoint accepts a query image and returns the closest frames.
+    challenges:
+      - Developed on an Apple Silicon M2. Kafka and Milvus run natively on ARM64 while Triton runs under AMD64 emulation.
+      - The YOLOv8 ONNX export needed an opset compatibility change.
+    limits:
+      - Search is by image only. There are no text queries.
+      - The vector is a slice of raw detector output, not a trained image embedding, so match quality is unmeasured.
+      - Returned timestamps record when a frame was ingested, not its position in the video.
+    stack: [Python, Apache Kafka, NVIDIA Triton, YOLOv8, Milvus, FastAPI, OpenCV, Docker]
+    public: true
+
+  - slug: glassbox
+    name: GlassBox
+    tagline: Steer a model from the inside
+    category: engineering
+    tier: featured
+    status: Experimental
+    repo: https://github.com/rudra-swnt-12/glassbox
+    accent: violet
+    summary: A small Apple MLX experiment that extracts a direction from a model's activations and adds it back during generation without changing the weights.
+    problem: Prompting changes what a model is asked, not what happens inside it.
+    approach: Subtract the mean activation for false statements from the mean for true ones, then add that vector at one layer.
+    flow: [Paired statements, Layer 12 activations, Difference of means, h + α·v, Generate]
+    implemented:
+      - Example scripts use Qwen2.5-1.5B-Instruct and read the last-token activation at layer 12.
+      - A vector is built from eight pairs of true and false statements.
+      - A wrapper layer adds the vector, scaled by a configurable coefficient, during generation.
+    challenges:
+      - Intercepting hidden states in MLX while keeping the layer's cache behaviour intact.
+    limits:
+      - Eight pairs is a very small probe set and there is no quantitative evaluation.
+      - Steering does not guarantee truthfulness or factual correctness.
+    stack: [Python, Apple MLX, NumPy, Qwen2.5-1.5B-Instruct]
+    public: true
+
+  - slug: llm-court
+    name: LLM Court
+    tagline: Code generation put on trial
+    category: engineering
+    tier: lineage
+    status: Prototype
+    repo: https://github.com/rudra-swnt-12/llm_court
+    accent: coral
+    summary: A LangGraph loop in which one model writes code, another attacks it and a judge can send it back, up to three times.
+    problem: Accepting a model's first answer skips review.
+    approach: Make review part of the graph, with a cycle back to the author.
+    flow: [Screenshot (optional), Defence, Prosecutor, Judge, Revise or finish]
+    implemented:
+      - A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.
+      - An optional investigator step that reads a screenshot with a vision model.
+      - Code for retrieving similar past cases from PostgreSQL with pgvector.
+    challenges: []
+    limits:
+      - The retrieval node is defined but the current graph never routes to it.
+      - The judge is a model. A pass is not proof that the code is correct.
+      - Some configured Groq models have since been retired.
+    stack: [Python, LangGraph, Groq, PostgreSQL, pgvector, Docker Compose]
+    public: true
+
+  - slug: orion
+    name: Orion
+    tagline: Root-cause investigation for alerts
+    category: engineering
+    tier: lineage
+    status: Prototype on simulated infrastructure
+    repo: https://github.com/rudra-swnt-12/orion
+    accent: lime
+    summary: An agent that turns an alert into hypotheses, tests them with Prometheus and Loki queries over MCP and writes a conclusion.
+    problem: Explaining an alert is not the same as finding what caused it.
+    approach: Generate several hypotheses from runbooks and postmortems, then gather evidence for each in parallel.
+    flow: [Alert, Retrieve runbooks, Hypotheses, Parallel queries, Conclusion]
+    implemented:
+      - A three-step LangGraph pipeline of expand, evaluate and synthesise.
+      - Retrieval over a small knowledge base with LlamaIndex.
+      - MCP servers for Prometheus and Loki, with tool calls run in parallel.
+      - A Docker Compose sandbox with a fake application.
+    challenges: []
+    limits:
+      - It runs against a simulated system and is not production incident-management experience.
+      - Root-cause accuracy has not been evaluated.
+    stack: [Python, LangGraph, LlamaIndex, FastMCP, Prometheus, Loki, Grafana, FastAPI]
+    public: true
+
+  - slug: llm-quantization-benchmark
+    name: LLM Quantization Benchmark
+    category: engineering
+    tier: more
+    status: Experiment
+    repo: https://github.com/rudra-swnt-12/llm-quantization-benchmark
+    summary: A script comparing FP16 and 4-bit inference speed and GPU memory on TinyLlama-1.1B, meant to run on an NVIDIA GPU.
+    stack: [PyTorch, Transformers, bitsandbytes, pynvml]
+    public: true
+  - slug: orbit
+    name: Orbit
+    category: engineering
+    tier: more
+    status: Prototype
+    repo: https://github.com/rudra-swnt-12/orbit
+    summary: A collaboration and project management app with chat, tasks and AI summaries.
+    stack: [Next.js, TypeScript, FastAPI, WebSockets, Supabase]
+    public: true
+  - slug: generative-data-studio
+    name: Generative Data Studio
+    category: engineering
+    tier: more
+    status: Prototype
+    repo: https://github.com/rudra-swnt-12/Generative_Data_Studio
+    summary: Tools for imputing, synthesising and profiling tabular data, with a model-written quality review.
+    stack: [Pandas, SDV, CTGAN, ydata-profiling]
+    public: true
+  - slug: volo
+    name: VOLO
+    category: engineering
+    tier: more
+    status: Demonstration
+    repo: https://github.com/rudra-swnt-12/VOLO
+    summary: YOLOv8 object detection and instance segmentation scripts.
+    stack: [PyTorch, Ultralytics, OpenCV]
+    public: true
+  - slug: xsx
+    name: XSX
+    category: experiments
+    tier: more
+    status: Experimental
+    repo: https://github.com/rudra-swnt-12/xsx
+    summary: A loop where a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds. Syntax is judged by a model, not a compiler.
+    stack: [Python, LangGraph, Chainlit]
+    public: true
+  - slug: fr-ai
+    name: Fr AI
+    category: experiments
+    tier: more
+    status: Experimental
+    repo: https://github.com/rudra-swnt-12/Fr_AI
+    summary: A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring.
+    stack: [OpenCV, BLIP, Ollama]
+    public: true
+  - slug: soil-ph-vit
+    name: Soil-pH-ViT
+    category: experiments
+    tier: more
+    status: Proof of concept
+    repo: https://github.com/rudra-swnt-12/Soil-pH-ViT
+    summary: Vision Transformer regression trained on synthetic imagery with random labels. It is not validated on real soil.
+    stack: [PyTorch, Vision Transformer]
+    public: true
+
+  - {slug: student-performance, name: Student Performance Indicator, category: engineering, tier: archive, repo: "https://github.com/rudra-swnt-12/Student_performance_Indicator", summary: Student score prediction project., public: true}
+  - {slug: churn, name: Customer Churn Predictor, category: engineering, tier: archive, repo: "https://github.com/rudra-swnt-12/Customer_Churn_Predictor", summary: Customer churn prediction project., public: true}
+  - {slug: crop-disease, name: Crop Disease Prediction, category: engineering, tier: archive, repo: "https://github.com/rudra-swnt-12/Crop-DiseasePrediction-Model", summary: Agricultural machine learning project., public: true}
+  - {slug: forest, name: Algerian Forest Model, category: engineering, tier: archive, repo: "https://github.com/rudra-swnt-12/Algerian_Forest_Model", summary: Machine learning project on forest data., public: true}
+  - {slug: waf, name: WAF Model, category: engineering, tier: archive, repo: "https://github.com/rudra-swnt-12/WAF_Model", summary: Web application firewall machine learning experiment., public: true}
+  - {slug: python-course, name: Python Course 101, category: engineering, tier: archive, repo: "https://github.com/rudra-swnt-12/python_Course101", summary: Beginner Python learning material., public: true}
+  - {slug: misc, name: Small games, category: experiments, tier: archive, repo: "https://github.com/rudra-swnt-12/Misc_Projs-101", summary: "Snake, Pong and a turtle race in Python.", public: true}

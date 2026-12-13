@@ -1,0 +1,221 @@
+# Rudra MCP vocabulary: what capabilities and technologies exist and how they relate.
+# This file contains NO claims about Rudra. Claims live in evidence.yaml.
+#
+# capabilities  broad abilities, arranged as a tree with `parent`
+# technologies  tools and frameworks. `domains` says which capability areas a tool belongs to
+# external      terms recruiters ask for that have no evidence here. They exist so the matcher can
+#               say "not established" instead of silently ignoring them
+# rules         explicit inference rules (see evidence.yaml for the facts they read)
+# skill_map     maps skill labels on the site that cannot be found by alias
+
+capabilities:
+  - {id: artificial-intelligence, label: Artificial intelligence, parent: null, aliases: [AI, artificial intelligence]}
+  - {id: machine-learning, label: Machine learning, parent: artificial-intelligence, aliases: [machine learning, ML]}
+  - {id: deep-learning, label: Deep learning, parent: machine-learning, aliases: [deep learning, neural networks, neural network]}
+  - {id: computer-vision, label: Computer vision, parent: artificial-intelligence, aliases: [computer vision, image recognition, object detection, image processing]}
+  - {id: natural-language-processing, label: Natural language processing, parent: artificial-intelligence, aliases: [NLP, natural language processing]}
+  - {id: large-language-models, label: Large language models, parent: natural-language-processing, aliases: [LLM, LLMs, large language models, generative AI, GenAI, gen AI]}
+  - {id: agentic-systems, label: Agentic systems, parent: large-language-models, aliases: [agentic AI, agentic systems, agentic workflows, AI agents, LLM agents, agents]}
+  - {id: multi-agent-systems, label: Multi-agent systems, parent: agentic-systems, aliases: [multi agent, multi agent systems, multi agent architectures, multi agent orchestration]}
+  - {id: llm-as-a-judge, label: LLM-as-a-judge, parent: large-language-models, aliases: [LLM as a judge, model based evaluation, LLM evaluation, LLM evals], related: [agentic-systems]}
+  - {id: retrieval-augmented-generation, label: Retrieval-augmented generation, parent: large-language-models, aliases: [RAG, retrieval augmented generation], related: [vector-retrieval]}
+  - {id: model-context-protocol, label: Model Context Protocol, parent: agentic-systems, aliases: [MCP, model context protocol, tool calling, tool use, function calling]}
+  - {id: model-interpretability, label: Model interpretability, parent: artificial-intelligence, aliases: [interpretability, explainability, explainable AI, XAI, mechanistic interpretability, activation steering]}
+  - {id: knowledge-graphs, label: Knowledge graphs and ontologies, parent: artificial-intelligence, aliases: [knowledge graph, knowledge graphs, ontology, ontologies, OWL, RDF, SPARQL, GraphRAG, semantic web], related: [retrieval-augmented-generation]}
+
+  - {id: ai-infrastructure, label: AI infrastructure, parent: null, aliases: [AI infrastructure, ML infrastructure, AI infra, ML platform]}
+  - {id: model-serving, label: Model serving, parent: ai-infrastructure, aliases: [model serving, inference serving, ML serving, model deployment, deploying models], related: [inference-optimization]}
+  - {id: inference-optimization, label: Inference optimisation, parent: ai-infrastructure, aliases: [inference optimization, inference optimisation, latency optimization, model optimization]}
+  - {id: model-quantization, label: Model quantisation, parent: inference-optimization, aliases: [quantization, quantisation, model quantization, model compression]}
+  - {id: vector-retrieval, label: Vector retrieval, parent: ai-infrastructure, aliases: [vector search, vector database, vector databases, vector retrieval, similarity search, semantic search, embeddings]}
+  - {id: distributed-inference, label: Distributed ML infrastructure, parent: ai-infrastructure, aliases: [distributed inference, distributed ML, distributed machine learning, distributed systems, distributed training], related: [model-serving, event-driven-systems]}
+  - {id: mlops, label: MLOps, parent: ai-infrastructure, aliases: [MLOps, ML ops, machine learning operations, ML pipelines, model monitoring], related: [model-serving, containerization]}
+
+  - {id: software-engineering, label: Software engineering, parent: null, aliases: [software engineering, software development]}
+  - {id: api-development, label: API development, parent: software-engineering, aliases: [API development, REST, REST API, RESTful, APIs, backend development, backend, back end]}
+  - {id: event-driven-systems, label: Event-driven systems, parent: software-engineering, aliases: [event driven, event driven architecture, event streaming, streaming pipelines, message queue, message queues, messaging systems]}
+  - {id: system-architecture, label: System architecture, parent: software-engineering, aliases: [system design, system architecture, software architecture]}
+  - {id: developer-tooling, label: Developer tooling, parent: software-engineering, aliases: [developer tools, developer tooling, CLI tools, command line tools, devtools]}
+  - {id: containerization, label: Containerisation, parent: software-engineering, aliases: [containerization, containerisation, containers]}
+  - {id: observability, label: Observability, parent: software-engineering, aliases: [observability, monitoring, metrics and logging, tracing]}
+  - {id: real-time-communication, label: Real-time communication, parent: software-engineering, aliases: [real time, realtime, real time communication]}
+  - {id: frontend-development, label: Frontend development, parent: software-engineering, aliases: [frontend, front end, web development, web UI, web applications]}
+  - {id: full-stack-development, label: Full-stack development, parent: software-engineering, aliases: [full stack, full stack development, full stack engineer], related: [frontend-development, api-development]}
+
+  - {id: data-science, label: Data science, parent: null, aliases: [data science]}
+  - {id: data-analysis, label: Data analysis, parent: data-science, aliases: [data analysis, data analytics, exploratory data analysis, EDA, statistics, statistical analysis, data profiling]}
+  - {id: synthetic-data, label: Synthetic data, parent: data-science, aliases: [synthetic data, data synthesis, tabular data generation, data imputation]}
+
+  - {id: creative-technology, label: Creative technology, parent: null, aliases: [creative technology]}
+  - {id: graphic-design, label: Graphic design, parent: creative-technology, aliases: [graphic design, graphic designer, visual design]}
+  - {id: visual-communication, label: Visual communication, parent: creative-technology, aliases: [visual communication, brand design]}
+  - {id: event-branding, label: Event branding, parent: creative-technology, aliases: [event branding, branding]}
+  - {id: interface-design, label: Interface design, parent: creative-technology, aliases: [UI design, UX design, UI UX, interface design, user interface design, user experience]}
+
+  - {id: robotics, label: Robotics, parent: null, aliases: [robotics, robots, robotic systems]}
+  - {id: leadership-and-organising, label: Leadership and organising, parent: null, aliases: [leadership, team leadership, leading teams, team lead]}
+  - {id: event-organisation, label: Event organisation, parent: leadership-and-organising, aliases: [event organisation, event organization, event management, hackathon organisation, community management]}
+
+technologies:
+  # languages
+  - {id: python, label: Python, kind: language, aliases: [python3]}
+  - {id: c-plus-plus, label: C++, kind: language, aliases: [cpp]}
+  - {id: c-language, label: C, kind: language, aliases: [c language, c programming]}
+  - {id: javascript, label: JavaScript, kind: language, aliases: [js, ecmascript]}
+  - {id: typescript, label: TypeScript, kind: language}
+  - {id: bash, label: Bash, kind: language, aliases: [shell scripting, shell scripts]}
+  # ML and vision
+  - {id: pytorch, label: PyTorch, kind: framework, aliases: [torch], domains: [deep-learning]}
+  - {id: tensorflow, label: TensorFlow, kind: framework, domains: [deep-learning]}
+  - {id: keras, label: Keras, kind: framework, domains: [deep-learning]}
+  - {id: scikit-learn, label: scikit-learn, kind: library, aliases: [sklearn, scikit learn], domains: [machine-learning]}
+  - {id: opencv, label: OpenCV, kind: library, aliases: [open cv, cv2], domains: [computer-vision]}
+  - {id: transformers, label: Transformers, kind: library, aliases: [hugging face transformers, huggingface transformers, hugging face, huggingface], domains: [natural-language-processing, deep-learning]}
+  - {id: yolo, label: YOLO, kind: model, aliases: [YOLOv8, YOLOv5, YOLO v8], domains: [computer-vision]}
+  - {id: ultralytics, label: Ultralytics, kind: library, domains: [computer-vision]}
+  - {id: vision-transformers, label: Vision Transformers, kind: model, aliases: [vision transformer, ViT, ViTs], domains: [computer-vision, deep-learning]}
+  - {id: blip, label: BLIP, kind: model, jd: false, domains: [computer-vision]}
+  - {id: apple-mlx, label: MLX, kind: framework, aliases: [apple mlx], domains: [deep-learning]}
+  - {id: qwen, label: Qwen2.5-1.5B-Instruct, kind: model, aliases: [qwen, qwen2.5], domains: [large-language-models]}
+  - {id: onnx, label: ONNX, kind: format, aliases: [onnx runtime], domains: [model-serving]}
+  - {id: bitsandbytes, label: bitsandbytes, kind: library, jd: false, domains: [model-quantization]}
+  - {id: pynvml, label: pynvml, kind: library, jd: false}
+  # LLM and agents
+  - {id: langgraph, label: LangGraph, kind: framework, domains: [agentic-systems]}
+  - {id: langchain, label: LangChain, kind: framework, domains: [agentic-systems, large-language-models]}
+  - {id: llamaindex, label: LlamaIndex, kind: framework, aliases: [llama index], domains: [retrieval-augmented-generation]}
+  - {id: groq, label: Groq, kind: service, domains: [large-language-models]}
+  - {id: ollama, label: Ollama, kind: tool, domains: [large-language-models]}
+  - {id: fastmcp, label: FastMCP, kind: framework, domains: [model-context-protocol]}
+  - {id: chainlit, label: Chainlit, kind: framework, jd: false}
+  - {id: tree-of-thoughts, label: Tree of Thoughts, kind: technique, aliases: [ToT], domains: [agentic-systems]}
+  # infrastructure and data stores
+  - {id: apache-kafka, label: Apache Kafka, kind: platform, aliases: [kafka], domains: [event-driven-systems]}
+  - {id: nvidia-triton, label: NVIDIA Triton, kind: platform, aliases: [triton, triton inference server, nvidia triton inference server], domains: [model-serving]}
+  - {id: milvus, label: Milvus, kind: database, domains: [vector-retrieval]}
+  - {id: pgvector, label: pgvector, kind: database, domains: [vector-retrieval]}
+  - {id: postgresql, label: PostgreSQL, kind: database, aliases: [postgres]}
+  - {id: supabase, label: Supabase, kind: service}
+  - {id: docker, label: Docker, kind: tool, domains: [containerization]}
+  - {id: docker-compose, label: Docker Compose, kind: tool, domains: [containerization]}
+  - {id: prometheus, label: Prometheus, kind: tool, domains: [observability]}
+  - {id: loki, label: Loki, kind: tool, aliases: [grafana loki], domains: [observability]}
+  - {id: grafana, label: Grafana, kind: tool, domains: [observability]}
+  - {id: websockets, label: WebSockets, kind: protocol, aliases: [websocket], domains: [real-time-communication]}
+  # web
+  - {id: fastapi, label: FastAPI, kind: framework, domains: [api-development]}
+  - {id: next-js, label: Next.js, kind: framework, aliases: [nextjs, next js], domains: [frontend-development]}
+  - {id: react, label: React, kind: library, aliases: [reactjs, react js], domains: [frontend-development]}
+  - {id: tailwind-css, label: Tailwind CSS, kind: framework, aliases: [tailwind], domains: [frontend-development]}
+  - {id: framer-motion, label: Framer Motion, kind: library, domains: [frontend-development]}
+  - {id: typer, label: Typer, kind: library, jd: false, domains: [developer-tooling]}
+  - {id: rich, label: Rich, kind: library, jd: false, domains: [developer-tooling]}
+  - {id: gitpython, label: GitPython, kind: library, jd: false, domains: [developer-tooling]}
+  # data
+  - {id: pandas, label: Pandas, kind: library, domains: [data-analysis]}
+  - {id: numpy, label: NumPy, kind: library, domains: [data-analysis]}
+  - {id: matplotlib, label: Matplotlib, kind: library, domains: [data-analysis]}
+  - {id: plotly, label: Plotly, kind: library, domains: [data-analysis]}
+  - {id: sdv, label: SDV, kind: library, aliases: [synthetic data vault], domains: [synthetic-data]}
+  - {id: ctgan, label: CTGAN, kind: model, domains: [synthetic-data]}
+  - {id: ydata-profiling, label: ydata-profiling, kind: library, aliases: [pandas profiling], domains: [data-analysis]}
+  # design
+  - {id: figma, label: Figma, kind: design-tool, domains: [interface-design, graphic-design]}
+  - {id: canva, label: Canva, kind: design-tool, domains: [graphic-design]}
+  - {id: adobe-illustrator, label: Adobe Illustrator, kind: design-tool, aliases: [illustrator], domains: [graphic-design]}
+
+# Terms that are commonly requested and for which there is no evidence. The matcher reports
+# these as "not established" rather than ignoring them. `related` lets a nearby, evidenced term
+# count as transferable (for example SQL and PostgreSQL).
+external:
+  - {id: kubernetes, label: Kubernetes, kind: platform, aliases: [k8s], domains: [containerization, mlops]}
+  - {id: aws, label: AWS, kind: cloud, aliases: [amazon web services, sagemaker]}
+  - {id: gcp, label: Google Cloud, kind: cloud, aliases: [gcp, google cloud platform, vertex ai]}
+  - {id: azure, label: Azure, kind: cloud, aliases: [microsoft azure]}
+  - {id: terraform, label: Terraform, kind: tool, aliases: [infrastructure as code]}
+  - {id: ci-cd, label: CI/CD, kind: practice, aliases: [ci cd, continuous integration, github actions, jenkins]}
+  - {id: java, label: Java, kind: language}
+  - {id: go-language, label: Go, kind: language, aliases: [golang]}
+  - {id: rust, label: Rust, kind: language}
+  - {id: csharp, label: C#, kind: language, aliases: [c sharp]}
+  - {id: sql, label: SQL, kind: language, aliases: [sql databases, relational databases], related: [postgresql]}
+  - {id: spark, label: Apache Spark, kind: platform, aliases: [spark, pyspark]}
+  - {id: airflow, label: Apache Airflow, kind: tool, aliases: [airflow]}
+  - {id: mlflow, label: MLflow, kind: tool}
+  - {id: ray, label: Ray, kind: framework, aliases: [ray serve], domains: [distributed-inference]}
+  - {id: cuda, label: CUDA, kind: platform, aliases: [gpu programming], domains: [inference-optimization]}
+  - {id: tensorrt, label: TensorRT, kind: platform, domains: [inference-optimization]}
+  - {id: vllm, label: vLLM, kind: framework, domains: [model-serving]}
+  - {id: redis, label: Redis, kind: database}
+  - {id: mongodb, label: MongoDB, kind: database, aliases: [mongo]}
+  - {id: elasticsearch, label: Elasticsearch, kind: database, aliases: [opensearch]}
+  - {id: pinecone, label: Pinecone, kind: database, domains: [vector-retrieval]}
+  - {id: weaviate, label: Weaviate, kind: database, domains: [vector-retrieval]}
+  - {id: neo4j, label: Neo4j, kind: database, aliases: [graph database, graph databases], domains: [knowledge-graphs]}
+  - {id: fine-tuning, label: Fine-tuning, kind: technique, aliases: [fine tuning, finetuning, LoRA, QLoRA, RLHF], domains: [large-language-models]}
+  - {id: react-native, label: React Native, kind: framework}
+  - {id: node-js, label: Node.js, kind: platform, aliases: [nodejs, node js]}
+  - {id: graphql, label: GraphQL, kind: protocol}
+  - {id: grpc, label: gRPC, kind: protocol}
+  - {id: linux, label: Linux, kind: platform}
+  - {id: git, label: Git, kind: tool, aliases: [version control]}
+
+# Explicit inference rules. A rule fires inside ONE project when every fact in `all_facts` is
+# carried by that project's reviewed evidence. A rule yields an "inferred" classification, never
+# "direct", and it always carries the limitations written here.
+rules:
+  - id: rule-event-driven
+    all_facts: [kafka-producer, kafka-consumer]
+    yields: [event-driven-systems]
+    explanation: A producer publishes messages to Kafka and a separate consumer processes them, which is the shape of an event-driven pipeline.
+    limitations:
+      - Built and run on one laptop. Throughput, scaling and failure handling were not tested.
+  - id: rule-model-serving
+    all_facts: [onnx-export, triton-inference]
+    yields: [model-serving]
+    explanation: A model is exported to ONNX and then called through an inference server by a separate service.
+    limitations:
+      - A single model on a local server. No load, latency or availability work is shown.
+  - id: rule-vector-retrieval
+    all_facts: [vector-store-write, vector-query-endpoint]
+    yields: [vector-retrieval]
+    explanation: Vectors are written to an index and an API queries that index for the nearest matches.
+    limitations:
+      - Retrieval quality was never measured.
+  - id: rule-multi-agent-review
+    all_facts: [debate-roles, judge-verdict]
+    yields: [multi-agent-systems, llm-as-a-judge]
+    explanation: Separate model roles argue for and against an output and a judge role rules on it.
+    limitations:
+      - The roles are prompts to a model. There is no measurement of whether the debate improves results.
+  - id: rule-agent-loop
+    all_facts: [agent-graph, revision-loop]
+    yields: [agentic-systems]
+    explanation: A graph of model-driven steps includes a cycle that sends work back for revision.
+    limitations:
+      - Small graphs on local runs. Reliability under real workloads was not tested.
+  - id: rule-agent-tools
+    all_facts: [agent-graph, mcp-tool-calls]
+    yields: [agentic-systems]
+    explanation: A graph of model-driven steps calls external tools through MCP servers.
+    limitations:
+      - Tools run against a simulated system.
+  - id: rule-rag
+    all_facts: [retrieval-over-kb, llm-synthesis]
+    yields: [retrieval-augmented-generation]
+    explanation: Documents are retrieved from a knowledge base and passed to a model that writes the conclusion.
+    limitations:
+      - The knowledge base is small and retrieval quality was not evaluated.
+  - id: rule-steering
+    all_facts: [activation-extraction, steering-wrapper]
+    yields: [model-interpretability]
+    explanation: Hidden activations are read from a model and a derived direction is injected back during generation.
+    limitations:
+      - A small experiment with eight probe pairs and no quantitative evaluation.
+
+skill_map:
+  "LLM inference and quantization": [model-quantization, inference-optimization]
+  "Multi-agent architectures": [multi-agent-systems]
+  "LLM-as-a-Judge": [llm-as-a-judge]
+  "Vector databases": [vector-retrieval]
+  "Statistical analysis": [data-analysis]
