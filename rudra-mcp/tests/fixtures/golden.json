@@ -1,0 +1,1417 @@
+{
+ "ml-platform": {
+  "schema_version": "1.0",
+  "assessed": 11,
+  "by_class": {
+   "direct_evidence": 5,
+   "inferred": 2,
+   "transferable": 2,
+   "self_reported": 0,
+   "exploring": 0,
+   "not_established": 2
+  },
+  "requirements": [
+   {
+    "entity": "python",
+    "label": "Python",
+    "matched": "python",
+    "level": "mandatory",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-ghost-cli-language",
+     "ev-prism-language",
+     "ev-glassbox-language",
+     "ev-llm-court-language",
+     "ev-orion-language",
+     "ev-portfolio-backend"
+    ],
+    "projects": [
+     "ghost-cli",
+     "prism",
+     "glassbox",
+     "llm-court",
+     "orion"
+    ],
+    "reasoning": [
+     "Ghost CLI: The tool is implemented in Python.",
+     "Prism: The pipeline is implemented in Python.",
+     "GlassBox: The experiment is implemented in Python.",
+     "LLM Court: The system is implemented in Python.",
+     "Orion: The agent is implemented in Python.",
+     "This website's own source code: The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests."
+    ],
+    "limitations": [
+     "Not yet checked against a live model API."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "docker",
+    "label": "Docker",
+    "matched": "docker",
+    "level": "mandatory",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-orion-sandbox"
+    ],
+    "projects": [
+     "orion"
+    ],
+    "reasoning": [
+     "Orion: A Docker Compose sandbox with a fake application."
+    ],
+    "limitations": [],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "retrieval-augmented-generation",
+    "label": "Retrieval-augmented generation",
+    "matched": "rag",
+    "level": "mandatory",
+    "classification": "inferred",
+    "classification_label": "Inferred capability",
+    "evidence": [
+     "ev-orion-pipeline",
+     "ev-orion-retrieval"
+    ],
+    "projects": [
+     "orion"
+    ],
+    "reasoning": [
+     "Rule rag fired in Orion. Documents are retrieved from a knowledge base and passed to a model that writes the conclusion."
+    ],
+    "limitations": [
+     "The knowledge base is small and retrieval quality was not evaluated.",
+     "The knowledge base is small."
+    ],
+    "related": [
+     {
+      "id": "llamaindex",
+      "label": "LlamaIndex",
+      "relation": "tool in this area",
+      "projects": [
+       "orion"
+      ]
+     },
+     {
+      "id": "knowledge-graphs",
+      "label": "Knowledge graphs and ontologies",
+      "relation": "related term",
+      "projects": []
+     },
+     {
+      "id": "vector-retrieval",
+      "label": "Vector retrieval",
+      "relation": "related term",
+      "projects": [
+       "prism"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "vector-retrieval",
+    "label": "Vector retrieval",
+    "matched": "vector databases",
+    "level": "mandatory",
+    "classification": "inferred",
+    "classification_label": "Inferred capability",
+    "evidence": [
+     "ev-prism-milvus",
+     "ev-prism-search"
+    ],
+    "projects": [
+     "prism"
+    ],
+    "reasoning": [
+     "Rule vector-retrieval fired in Prism. Vectors are written to an index and an API queries that index for the nearest matches."
+    ],
+    "limitations": [
+     "Retrieval quality was never measured.",
+     "The vector is a slice of raw detector output",
+     "not a trained image embedding.",
+     "Match quality is unmeasured.",
+     "Search is by image only.",
+     "Returned timestamps record when a frame was ingested",
+     "not its position in the video."
+    ],
+    "related": [
+     {
+      "id": "milvus",
+      "label": "Milvus",
+      "relation": "tool in this area",
+      "projects": [
+       "prism"
+      ]
+     },
+     {
+      "id": "retrieval-augmented-generation",
+      "label": "Retrieval-augmented generation",
+      "relation": "related term",
+      "projects": [
+       "orion"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "distributed-inference",
+    "label": "Distributed ML infrastructure",
+    "matched": "distributed inference",
+    "level": "mandatory",
+    "classification": "transferable",
+    "classification_label": "Transferable capability",
+    "evidence": [],
+    "projects": [
+     "prism"
+    ],
+    "reasoning": [
+     "No work demonstrates Distributed ML infrastructure itself. Related evidence exists: Event-driven systems, Model serving."
+    ],
+    "limitations": [
+     "Related evidence only. Distributed ML infrastructure has not been demonstrated directly."
+    ],
+    "related": [
+     {
+      "id": "event-driven-systems",
+      "label": "Event-driven systems",
+      "relation": "related term",
+      "projects": [
+       "prism"
+      ]
+     },
+     {
+      "id": "model-serving",
+      "label": "Model serving",
+      "relation": "related term",
+      "projects": [
+       "prism"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": [
+     "exploring"
+    ]
+   },
+   {
+    "entity": "kubernetes",
+    "label": "Kubernetes",
+    "matched": "kubernetes",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [
+     "Docker",
+     "Docker Compose"
+    ],
+    "also": []
+   },
+   {
+    "entity": "aws",
+    "label": "AWS",
+    "matched": "aws",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "ai-infrastructure",
+    "label": "AI infrastructure",
+    "matched": "ml platform",
+    "level": "unspecified",
+    "classification": "transferable",
+    "classification_label": "Transferable capability",
+    "evidence": [],
+    "projects": [
+     "prism",
+     "llm-quantization-benchmark"
+    ],
+    "reasoning": [
+     "No work demonstrates AI infrastructure itself. Related evidence exists: Model serving, Vector retrieval, Model quantisation."
+    ],
+    "limitations": [
+     "Related evidence only. AI infrastructure has not been demonstrated directly."
+    ],
+    "related": [
+     {
+      "id": "model-serving",
+      "label": "Model serving",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "prism"
+      ]
+     },
+     {
+      "id": "vector-retrieval",
+      "label": "Vector retrieval",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "prism"
+      ]
+     },
+     {
+      "id": "model-quantization",
+      "label": "Model quantisation",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "llm-quantization-benchmark"
+      ]
+     },
+     {
+      "id": "onnx",
+      "label": "ONNX",
+      "relation": "tool in this area",
+      "projects": [
+       "prism"
+      ]
+     },
+     {
+      "id": "bitsandbytes",
+      "label": "bitsandbytes",
+      "relation": "tool in this area",
+      "projects": [
+       "llm-quantization-benchmark"
+      ]
+     },
+     {
+      "id": "nvidia-triton",
+      "label": "NVIDIA Triton",
+      "relation": "tool in this area",
+      "projects": [
+       "prism"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "apache-kafka",
+    "label": "Apache Kafka",
+    "matched": "kafka",
+    "level": "preferred",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-prism-producer"
+    ],
+    "projects": [
+     "prism"
+    ],
+    "reasoning": [
+     "Prism: A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka."
+    ],
+    "limitations": [],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "nvidia-triton",
+    "label": "NVIDIA Triton",
+    "matched": "triton",
+    "level": "preferred",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-prism-consumer"
+    ],
+    "projects": [
+     "prism"
+    ],
+    "reasoning": [
+     "Prism: A consumer runs each frame through YOLOv8 on Triton Inference Server."
+    ],
+    "limitations": [
+     "A pretrained detector is used. No detector was trained here."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "llm-as-a-judge",
+    "label": "LLM-as-a-judge",
+    "matched": "llm as a judge",
+    "level": "preferred",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-xsx",
+     "ev-ghost-cli-debate",
+     "ev-llm-court-graph"
+    ],
+    "projects": [
+     "xsx",
+     "ghost-cli",
+     "llm-court"
+    ],
+    "reasoning": [
+     "XSX: A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.",
+     "Rule multi-agent-review fired in Ghost CLI. Separate model roles argue for and against an output and a judge role rules on it.",
+     "Rule multi-agent-review fired in LLM Court. Separate model roles argue for and against an output and a judge role rules on it."
+    ],
+    "limitations": [
+     "Syntax is judged by a model",
+     "not a compiler.",
+     "The roles are prompts to a model. There is no measurement of whether the debate improves results.",
+     "The debate is a single round.",
+     "Line-level blame is not implemented yet.",
+     "The judge is a model. A pass is not proof that the code is correct."
+    ],
+    "related": [
+     {
+      "id": "agentic-systems",
+      "label": "Agentic systems",
+      "relation": "related term",
+      "projects": [
+       "llm-court",
+       "orion"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   }
+  ],
+  "eligibility": [
+   {
+    "kind": "years",
+    "text": "- 3+ years of experience with Python and distributed inference"
+   },
+   {
+    "kind": "degree",
+    "text": "- Bachelor's degree in Computer Science"
+   }
+  ],
+  "projects": [
+   {
+    "slug": "prism",
+    "name": "Prism",
+    "tagline": "Search video by example frame",
+    "direct": [
+     "Python",
+     "Vector retrieval",
+     "Apache Kafka",
+     "NVIDIA Triton"
+    ],
+    "related": [
+     "Distributed ML infrastructure",
+     "AI infrastructure"
+    ]
+   },
+   {
+    "slug": "orion",
+    "name": "Orion",
+    "tagline": "Root-cause investigation for alerts",
+    "direct": [
+     "Python",
+     "Docker",
+     "Retrieval-augmented generation"
+    ],
+    "related": []
+   },
+   {
+    "slug": "ghost-cli",
+    "name": "Ghost CLI",
+    "tagline": "Diagnose a crash, argue about the fix",
+    "direct": [
+     "Python",
+     "LLM-as-a-judge"
+    ],
+    "related": []
+   },
+   {
+    "slug": "llm-court",
+    "name": "LLM Court",
+    "tagline": "Code generation put on trial",
+    "direct": [
+     "Python",
+     "LLM-as-a-judge"
+    ],
+    "related": []
+   },
+   {
+    "slug": "glassbox",
+    "name": "GlassBox",
+    "tagline": "Steer a model from the inside",
+    "direct": [
+     "Python"
+    ],
+    "related": []
+   },
+   {
+    "slug": "xsx",
+    "name": "XSX",
+    "tagline": null,
+    "direct": [
+     "LLM-as-a-judge"
+    ],
+    "related": []
+   }
+  ],
+  "standing_limitations": [
+   "All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.",
+   "Years of experience, degrees and similar eligibility conditions are listed but not assessed."
+  ]
+ },
+ "agents": {
+  "schema_version": "1.0",
+  "assessed": 12,
+  "by_class": {
+   "direct_evidence": 5,
+   "inferred": 1,
+   "transferable": 1,
+   "self_reported": 1,
+   "exploring": 0,
+   "not_established": 4
+  },
+  "requirements": [
+   {
+    "entity": "fastapi",
+    "label": "FastAPI",
+    "matched": "fastapi",
+    "level": "mandatory",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-prism-search",
+     "ev-portfolio-backend"
+    ],
+    "projects": [
+     "prism"
+    ],
+    "reasoning": [
+     "Prism: A FastAPI endpoint accepts a query image and returns the closest stored frames.",
+     "This website's own source code: The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests."
+    ],
+    "limitations": [
+     "Search is by image only.",
+     "Returned timestamps record when a frame was ingested",
+     "not its position in the video.",
+     "Not yet checked against a live model API."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "postgresql",
+    "label": "PostgreSQL",
+    "matched": "postgresql",
+    "level": "mandatory",
+    "classification": "self_reported",
+    "classification_label": "Self-reported",
+    "evidence": [],
+    "projects": [
+     "llm-court"
+    ],
+    "reasoning": [
+     "Listed in the stack of LLM Court. No reviewed evidence of how it is used."
+    ],
+    "limitations": [
+     "Self-reported. No reviewed implementation evidence."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "sql",
+    "label": "SQL",
+    "matched": "sql",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "langgraph",
+    "label": "LangGraph",
+    "matched": "langgraph",
+    "level": "unspecified",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-llm-court-graph",
+     "ev-orion-pipeline",
+     "ev-xsx"
+    ],
+    "projects": [
+     "llm-court",
+     "orion",
+     "xsx"
+    ],
+    "reasoning": [
+     "LLM Court: A cyclic state graph with defence, prosecution and judge nodes, capped at three revisions.",
+     "Orion: A three-step LangGraph pipeline of expand, evaluate and synthesise.",
+     "XSX: A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds."
+    ],
+    "limitations": [
+     "The judge is a model. A pass is not proof that the code is correct.",
+     "Syntax is judged by a model",
+     "not a compiler."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "model-context-protocol",
+    "label": "Model Context Protocol",
+    "matched": "mcp",
+    "level": "unspecified",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-orion-mcp",
+     "ev-portfolio-rudra-mcp"
+    ],
+    "projects": [
+     "orion"
+    ],
+    "reasoning": [
+     "Orion: MCP servers for Prometheus and Loki, with tool calls run in parallel.",
+     "This website's own source code (rudra-mcp/): A typed knowledge graph of this portfolio is generated from the content files, with an explainable rule engine and a read-only MCP server, covered by tests."
+    ],
+    "limitations": [
+     "It runs against a simulated system and is not production incident-management experience.",
+     "Root-cause accuracy has not been evaluated.",
+     "One person's portfolio only. It has not been used with other data.",
+     "Tested with the official MCP Python SDK client only."
+    ],
+    "related": [
+     {
+      "id": "fastmcp",
+      "label": "FastMCP",
+      "relation": "tool in this area",
+      "projects": [
+       "orion"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "llm-as-a-judge",
+    "label": "LLM-as-a-judge",
+    "matched": "llm as a judge",
+    "level": "unspecified",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-xsx",
+     "ev-ghost-cli-debate",
+     "ev-llm-court-graph"
+    ],
+    "projects": [
+     "xsx",
+     "ghost-cli",
+     "llm-court"
+    ],
+    "reasoning": [
+     "XSX: A loop in which a model writes a solution, a judge model scores it and an optimiser rewrites the writer's instructions, for up to five rounds.",
+     "Rule multi-agent-review fired in Ghost CLI. Separate model roles argue for and against an output and a judge role rules on it.",
+     "Rule multi-agent-review fired in LLM Court. Separate model roles argue for and against an output and a judge role rules on it."
+    ],
+    "limitations": [
+     "Syntax is judged by a model",
+     "not a compiler.",
+     "The roles are prompts to a model. There is no measurement of whether the debate improves results.",
+     "The debate is a single round.",
+     "Line-level blame is not implemented yet.",
+     "The judge is a model. A pass is not proof that the code is correct."
+    ],
+    "related": [
+     {
+      "id": "agentic-systems",
+      "label": "Agentic systems",
+      "relation": "related term",
+      "projects": [
+       "llm-court",
+       "orion"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "multi-agent-systems",
+    "label": "Multi-agent systems",
+    "matched": "multi agent systems",
+    "level": "unspecified",
+    "classification": "inferred",
+    "classification_label": "Inferred capability",
+    "evidence": [
+     "ev-ghost-cli-debate",
+     "ev-llm-court-graph"
+    ],
+    "projects": [
+     "ghost-cli",
+     "llm-court"
+    ],
+    "reasoning": [
+     "Rule multi-agent-review fired in Ghost CLI. Separate model roles argue for and against an output and a judge role rules on it.",
+     "Rule multi-agent-review fired in LLM Court. Separate model roles argue for and against an output and a judge role rules on it."
+    ],
+    "limitations": [
+     "The roles are prompts to a model. There is no measurement of whether the debate improves results.",
+     "The debate is a single round.",
+     "Line-level blame is not implemented yet.",
+     "The judge is a model. A pass is not proof that the code is correct."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "artificial-intelligence",
+    "label": "Artificial intelligence",
+    "matched": "ai",
+    "level": "unspecified",
+    "classification": "transferable",
+    "classification_label": "Transferable capability",
+    "evidence": [],
+    "projects": [
+     "prism",
+     "volo",
+     "fr-ai",
+     "glassbox",
+     "soil-ph-vit",
+     "ghost-cli",
+     "llm-court",
+     "orion"
+    ],
+    "reasoning": [
+     "No work demonstrates Artificial intelligence itself. Related evidence exists: Computer vision, Model interpretability, Knowledge graphs and ontologies."
+    ],
+    "limitations": [
+     "Related evidence only. Artificial intelligence has not been demonstrated directly."
+    ],
+    "related": [
+     {
+      "id": "computer-vision",
+      "label": "Computer vision",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "prism",
+       "volo",
+       "fr-ai"
+      ]
+     },
+     {
+      "id": "model-interpretability",
+      "label": "Model interpretability",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "glassbox"
+      ]
+     },
+     {
+      "id": "knowledge-graphs",
+      "label": "Knowledge graphs and ontologies",
+      "relation": "specialisation with evidence",
+      "projects": []
+     },
+     {
+      "id": "deep-learning",
+      "label": "Deep learning",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "soil-ph-vit"
+      ]
+     },
+     {
+      "id": "large-language-models",
+      "label": "Large language models",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "ghost-cli",
+       "llm-court"
+      ]
+     },
+     {
+      "id": "agentic-systems",
+      "label": "Agentic systems",
+      "relation": "specialisation with evidence",
+      "projects": [
+       "llm-court",
+       "orion"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "python",
+    "label": "Python",
+    "matched": "python",
+    "level": "preferred",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-ghost-cli-language",
+     "ev-prism-language",
+     "ev-glassbox-language",
+     "ev-llm-court-language",
+     "ev-orion-language",
+     "ev-portfolio-backend"
+    ],
+    "projects": [
+     "ghost-cli",
+     "prism",
+     "glassbox",
+     "llm-court",
+     "orion"
+    ],
+    "reasoning": [
+     "Ghost CLI: The tool is implemented in Python.",
+     "Prism: The pipeline is implemented in Python.",
+     "GlassBox: The experiment is implemented in Python.",
+     "LLM Court: The system is implemented in Python.",
+     "Orion: The agent is implemented in Python.",
+     "This website's own source code: The chat backend is a FastAPI service with streaming responses, retrieval over the content files, rate limits and tests."
+    ],
+    "limitations": [
+     "Not yet checked against a live model API."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "fine-tuning",
+    "label": "Fine-tuning",
+    "matched": "fine tuning",
+    "level": "preferred",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [
+     "Qwen2.5-1.5B-Instruct",
+     "Groq",
+     "Ollama"
+    ],
+    "also": []
+   },
+   {
+    "entity": "vllm",
+    "label": "vLLM",
+    "matched": "vllm",
+    "level": "preferred",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [
+     "ONNX",
+     "NVIDIA Triton"
+    ],
+    "also": []
+   },
+   {
+    "entity": "cuda",
+    "label": "CUDA",
+    "matched": "cuda",
+    "level": "preferred",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   }
+  ],
+  "eligibility": [],
+  "projects": [
+   {
+    "slug": "llm-court",
+    "name": "LLM Court",
+    "tagline": "Code generation put on trial",
+    "direct": [
+     "LangGraph",
+     "LLM-as-a-judge",
+     "Multi-agent systems",
+     "Python"
+    ],
+    "related": [
+     "Artificial intelligence"
+    ]
+   },
+   {
+    "slug": "ghost-cli",
+    "name": "Ghost CLI",
+    "tagline": "Diagnose a crash, argue about the fix",
+    "direct": [
+     "LLM-as-a-judge",
+     "Multi-agent systems",
+     "Python"
+    ],
+    "related": [
+     "Artificial intelligence"
+    ]
+   },
+   {
+    "slug": "orion",
+    "name": "Orion",
+    "tagline": "Root-cause investigation for alerts",
+    "direct": [
+     "LangGraph",
+     "Model Context Protocol",
+     "Python"
+    ],
+    "related": [
+     "Artificial intelligence"
+    ]
+   },
+   {
+    "slug": "prism",
+    "name": "Prism",
+    "tagline": "Search video by example frame",
+    "direct": [
+     "FastAPI",
+     "Python"
+    ],
+    "related": [
+     "Artificial intelligence"
+    ]
+   },
+   {
+    "slug": "xsx",
+    "name": "XSX",
+    "tagline": null,
+    "direct": [
+     "LangGraph",
+     "LLM-as-a-judge"
+    ],
+    "related": []
+   },
+   {
+    "slug": "glassbox",
+    "name": "GlassBox",
+    "tagline": "Steer a model from the inside",
+    "direct": [
+     "Python"
+    ],
+    "related": [
+     "Artificial intelligence"
+    ]
+   }
+  ],
+  "standing_limitations": [
+   "All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.",
+   "Years of experience, degrees and similar eligibility conditions are listed but not assessed."
+  ]
+ },
+ "design": {
+  "schema_version": "1.0",
+  "assessed": 6,
+  "by_class": {
+   "direct_evidence": 2,
+   "inferred": 0,
+   "transferable": 0,
+   "self_reported": 3,
+   "exploring": 0,
+   "not_established": 1
+  },
+  "requirements": [
+   {
+    "entity": "figma",
+    "label": "Figma",
+    "matched": "figma",
+    "level": "mandatory",
+    "classification": "self_reported",
+    "classification_label": "Self-reported",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "Listed under skills. No project evidence has been reviewed."
+    ],
+    "limitations": [
+     "Self-reported. No reviewed implementation evidence."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "adobe-illustrator",
+    "label": "Adobe Illustrator",
+    "matched": "adobe illustrator",
+    "level": "mandatory",
+    "classification": "self_reported",
+    "classification_label": "Self-reported",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "Listed under skills. No project evidence has been reviewed."
+    ],
+    "limitations": [
+     "Self-reported. No reviewed implementation evidence."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "event-branding",
+    "label": "Event branding",
+    "matched": "event branding",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "graphic-design",
+    "label": "Graphic design",
+    "matched": "graphic designer",
+    "level": "unspecified",
+    "classification": "self_reported",
+    "classification_label": "Self-reported",
+    "evidence": [
+     "ev-exp-robotics-design"
+    ],
+    "projects": [],
+    "reasoning": [
+     "Experience: College Robotics Club | Head of Graphic Designing: Led the club's graphic design work, including visual communication and digital presence."
+    ],
+    "limitations": [
+     "No design artefacts are published on this site yet.",
+     "Self-reported. No reviewed implementation evidence."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "next-js",
+    "label": "Next.js",
+    "matched": "next.js",
+    "level": "preferred",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-portfolio-frontend"
+    ],
+    "projects": [],
+    "reasoning": [
+     "This website's own source code: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+    ],
+    "limitations": [],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "tailwind-css",
+    "label": "Tailwind CSS",
+    "matched": "tailwind css",
+    "level": "preferred",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-portfolio-frontend"
+    ],
+    "projects": [],
+    "reasoning": [
+     "This website's own source code: The site is built with Next.js, React, TypeScript and Tailwind CSS, with schema-validated content files."
+    ],
+    "limitations": [],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   }
+  ],
+  "eligibility": [
+   {
+    "kind": "years",
+    "text": "2-4 years experience. B.Tech or degree preferred."
+   },
+   {
+    "kind": "degree",
+    "text": "2-4 years experience. B.Tech or degree preferred."
+   }
+  ],
+  "projects": [],
+  "standing_limitations": [
+   "All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.",
+   "Years of experience, degrees and similar eligibility conditions are listed but not assessed."
+  ]
+ },
+ "noise": {
+  "schema_version": "1.0",
+  "assessed": 0,
+  "by_class": {
+   "direct_evidence": 0,
+   "inferred": 0,
+   "transferable": 0,
+   "self_reported": 0,
+   "exploring": 0,
+   "not_established": 0
+  },
+  "requirements": [],
+  "eligibility": [],
+  "projects": [],
+  "standing_limitations": [
+   "All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.",
+   "Years of experience, degrees and similar eligibility conditions are listed but not assessed."
+  ]
+ },
+ "cpp": {
+  "schema_version": "1.0",
+  "assessed": 7,
+  "by_class": {
+   "direct_evidence": 2,
+   "inferred": 0,
+   "transferable": 0,
+   "self_reported": 2,
+   "exploring": 0,
+   "not_established": 3
+  },
+  "requirements": [
+   {
+    "entity": "computer-vision",
+    "label": "Computer vision",
+    "matched": "computer vision",
+    "level": "mandatory",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-prism-consumer",
+     "ev-volo",
+     "ev-fr-ai"
+    ],
+    "projects": [
+     "prism",
+     "volo",
+     "fr-ai"
+    ],
+    "reasoning": [
+     "Prism: A consumer runs each frame through YOLOv8 on Triton Inference Server.",
+     "VOLO: YOLOv8 object detection and instance segmentation scripts.",
+     "Fr AI: A webcam assistant that describes the scene and uses a local Ollama model to suggest help, with a privacy toggle that pauses monitoring."
+    ],
+    "limitations": [
+     "A pretrained detector is used. No detector was trained here.",
+     "Demonstration scripts.",
+     "Experimental."
+    ],
+    "related": [
+     {
+      "id": "opencv",
+      "label": "OpenCV",
+      "relation": "tool in this area",
+      "projects": [
+       "prism"
+      ]
+     },
+     {
+      "id": "yolo",
+      "label": "YOLO",
+      "relation": "tool in this area",
+      "projects": [
+       "prism",
+       "volo"
+      ]
+     },
+     {
+      "id": "ultralytics",
+      "label": "Ultralytics",
+      "relation": "tool in this area",
+      "projects": [
+       "volo"
+      ]
+     },
+     {
+      "id": "vision-transformers",
+      "label": "Vision Transformers",
+      "relation": "tool in this area",
+      "projects": [
+       "soil-ph-vit"
+      ]
+     },
+     {
+      "id": "blip",
+      "label": "BLIP",
+      "relation": "tool in this area",
+      "projects": [
+       "fr-ai"
+      ]
+     }
+    ],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "opencv",
+    "label": "OpenCV",
+    "matched": "opencv",
+    "level": "mandatory",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
+    "evidence": [
+     "ev-prism-producer"
+    ],
+    "projects": [
+     "prism"
+    ],
+    "reasoning": [
+     "Prism: A producer reads a video source with OpenCV, limits it to 10 frames per second and sends JPEG frames to Kafka."
+    ],
+    "limitations": [],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "self_reported"
+    ]
+   },
+   {
+    "entity": "c-plus-plus",
+    "label": "C++",
+    "matched": "c++",
+    "level": "mandatory",
+    "classification": "self_reported",
+    "classification_label": "Self-reported",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "Listed under skills. No project evidence has been reviewed."
+    ],
+    "limitations": [
+     "Self-reported. No reviewed implementation evidence."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": [
+     "exploring"
+    ]
+   },
+   {
+    "entity": "robotics",
+    "label": "Robotics",
+    "matched": "robotics",
+    "level": "mandatory",
+    "classification": "self_reported",
+    "classification_label": "Self-reported",
+    "evidence": [
+     "ev-exp-robotics-programming",
+     "ev-exp-eyantra",
+     "ev-exp-robowars"
+    ],
+    "projects": [],
+    "reasoning": [
+     "Experience: College Robotics Club | Programming Team member: Worked on the technical side of the club's robotics activities.",
+     "Experience: e-Yantra Robotics Competition, IIT Bombay | Competitor, theme \"Hola The Explorer\": Competed in a multi-robot exploration challenge with three holonomic robots.",
+     "Experience: RoboWars | Participant: Took part in competitive robotics."
+    ],
+    "limitations": [
+     "Individual contributions are not itemised.",
+     "Stage 1 is the furthest stage completed.",
+     "Self-reported. No reviewed implementation evidence."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "linux",
+    "label": "Linux",
+    "matched": "linux",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "git",
+    "label": "Git",
+    "matched": "git",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   },
+   {
+    "entity": "ci-cd",
+    "label": "CI/CD",
+    "matched": "ci cd",
+    "level": "mandatory",
+    "classification": "not_established",
+    "classification_label": "Not established",
+    "evidence": [],
+    "projects": [],
+    "reasoning": [
+     "The portfolio contains no evidence for this."
+    ],
+    "limitations": [
+     "No evidence in the portfolio."
+    ],
+    "related": [],
+    "nearby": [],
+    "also": []
+   }
+  ],
+  "eligibility": [],
+  "projects": [
+   {
+    "slug": "prism",
+    "name": "Prism",
+    "tagline": "Search video by example frame",
+    "direct": [
+     "Computer vision",
+     "OpenCV"
+    ],
+    "related": []
+   },
+   {
+    "slug": "fr-ai",
+    "name": "Fr AI",
+    "tagline": null,
+    "direct": [
+     "Computer vision"
+    ],
+    "related": []
+   },
+   {
+    "slug": "volo",
+    "name": "VOLO",
+    "tagline": null,
+    "direct": [
+     "Computer vision"
+    ],
+    "related": []
+   }
+  ],
+  "standing_limitations": [
+   "All project work is personal, academic or experimental. Production-scale deployment, team software engineering and on-call experience are not established.",
+   "Years of experience, degrees and similar eligibility conditions are listed but not assessed."
+  ]
+ }
+}

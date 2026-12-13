@@ -1,0 +1,7 @@
+{
+  "ml-platform": "Senior ML Platform Engineer\n\nRequirements:\n- 3+ years of experience with Python and distributed inference\n- Experience with Kubernetes, Docker and AWS\n- Bachelor's degree in Computer Science\n- Knowledge of RAG and vector databases\n\nNice to have:\n- Kafka, Triton\n- LLM-as-a-judge\n",
+  "agents": "AI Agent Engineer\n\nWhat you'll do:\n- Build multi-agent systems with LangGraph and MCP tools\n- Evaluate outputs using LLM as a judge\n\nRequired: FastAPI, PostgreSQL, SQL\nPreferred qualifications:\nExperience with fine-tuning, vLLM or CUDA\nPython 3 is a plus\n",
+  "design": "Graphic Designer\n\nMust have: Figma, Adobe Illustrator, event branding\nGood to have: Next.js, Tailwind CSS\n2-4 years experience. B.Tech or degree preferred.\n",
+  "noise": "We are a friendly company. Our office has a ping pong table, free snacks and a rich culture. Join us.\n",
+  "cpp": "Embedded Software Engineer\nRequirements\n* C++ and C for firmware\n* Linux, Git, CI/CD\n* Computer vision (OpenCV) experience\n* Experience in robotics\n"
+}

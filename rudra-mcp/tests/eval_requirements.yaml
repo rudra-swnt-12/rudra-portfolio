@@ -1,0 +1,20 @@
+# Small reviewed evaluation set: what the matcher MUST say about representative requirements.
+# Written by hand from the project facts, not generated from the engine's output.
+- {term: Python, expect: direct_evidence}
+- {term: Apache Kafka, expect: direct_evidence}
+- {term: NVIDIA Triton, expect: direct_evidence}
+- {term: Milvus, expect: direct_evidence}
+- {term: LangGraph, expect: direct_evidence}
+- {term: event-driven architecture, expect: inferred}
+- {term: model serving, expect: inferred}
+- {term: RAG, expect: inferred}
+- {term: multi-agent systems, expect: inferred}
+- {term: distributed inference, expect: transferable}
+- {term: MLOps, expect: transferable}
+- {term: Kubernetes, expect: not_established}
+- {term: AWS, expect: not_established}
+- {term: CI/CD, expect: not_established}
+- {term: TensorFlow, expect: self_reported}
+- {term: scikit-learn, expect: self_reported}
+- {term: Figma, expect: self_reported}
+- {term: Terraform, expect: not_established}
