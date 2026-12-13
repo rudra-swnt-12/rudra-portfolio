@@ -1090,6 +1090,166 @@
    "verification_method": null,
    "verified_at": null,
    "limitations": []
+  },
+  {
+   "id": "ev-design-fe-orientation",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: FE Orientation",
+   "description": "FE Orientation (2025). Visual communication design for the First Year Engineering orientation programme, aimed at welcoming incoming engineering students.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2025",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-robowars-poster",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: RoboWars Poster",
+   "description": "RoboWars Poster (2025). Promotional poster for RoboWars, communicating the competitive spirit of robotic combat and engineering innovation.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2025",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-robomania-id-card-design",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: RoboMania ID Card Design",
+   "description": "RoboMania ID Card Design (2026). Identity card design for RoboMania, a national-level robotics event, focusing on event branding and participant identification.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2026",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-robowars-2026-poster",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: RoboWars 2026 Poster",
+   "description": "RoboWars 2026 Poster (2026). Graphic design for RoboWars, a competitive robotics event, capturing the spirit of engineering, innovation and competition.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2026",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-roborace-2026-poster",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: RoboRace 2026 Poster",
+   "description": "RoboRace 2026 Poster (2026). Promotional graphic for a robotics racing competition focused on speed, precision and engineering.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2026",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-robosoccer-2026-poster",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: RoboSoccer 2026 Poster",
+   "description": "RoboSoccer 2026 Poster (2026). Promotional graphic for a robotic football competition combining robotics, teamwork and competitive gameplay.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2026",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-robomania-banner",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: RoboMania Banner",
+   "description": "RoboMania Banner (2026). Event banner for RoboMania, a national-level robotics event, communicating its visual identity and competitive engineering culture.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2026",
+   "limitations": []
+  },
+  {
+   "id": "ev-design-loop-invitation",
+   "project_id": null,
+   "claims": [
+    "graphic-design",
+    "visual-communication"
+   ],
+   "facts": [],
+   "evidence_type": "design_artifact",
+   "repository_url": null,
+   "file_path": null,
+   "commit_sha": null,
+   "permalink": null,
+   "source_note": "Design piece shown on this site: LOOP Invitation",
+   "description": "LOOP Invitation (2026). Invitation design for LOOP, a national-level hackathon, communicating the event identity and extending a formal invitation.",
+   "verification_status": "reviewed",
+   "verification_method": "published_artefact",
+   "verified_at": "2026",
+   "limitations": []
   }
  ]
 }

@@ -7,8 +7,10 @@
    "name": "Rudra Sawant",
    "description": "Electronics and Telecommunication student in Mumbai. I headed graphic design for my college Robotics Club and I'm leading the LOOP 2.0 hackathon.",
    "sameAs": [
-    "https://github.com/rudra-swnt-12"
+    "https://github.com/rudra-swnt-12",
+    "https://www.linkedin.com/in/rudra-sawant-ba4031325/"
    ],
+   "email": "rudra.sawnt12@gmail.com",
    "knowsAbout": [
     "API development",
     "Agentic systems",
@@ -19,6 +21,7 @@
     "Developer tooling",
     "Event-driven systems",
     "Frontend development",
+    "Graphic design",
     "Knowledge graphs and ontologies",
     "LLM-as-a-judge",
     "Large language models",
@@ -30,7 +33,8 @@
     "Observability",
     "Retrieval-augmented generation",
     "Synthetic data",
-    "Vector retrieval"
+    "Vector retrieval",
+    "Visual communication"
    ]
   },
   {
@@ -232,6 +236,86 @@
    "description": "Snake, Pong and a turtle race in Python.",
    "codeRepository": "https://github.com/rudra-swnt-12/Misc_Projs-101",
    "author": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-fe-orientation",
+   "name": "FE Orientation",
+   "description": "Visual communication design for the First Year Engineering orientation programme, aimed at welcoming incoming engineering students.",
+   "dateCreated": "2025",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-robowars-poster",
+   "name": "RoboWars Poster",
+   "description": "Promotional poster for RoboWars, communicating the competitive spirit of robotic combat and engineering innovation.",
+   "dateCreated": "2025",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-robomania-id-card-design",
+   "name": "RoboMania ID Card Design",
+   "description": "Identity card design for RoboMania, a national-level robotics event, focusing on event branding and participant identification.",
+   "dateCreated": "2026",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-robowars-2026-poster",
+   "name": "RoboWars 2026 Poster",
+   "description": "Graphic design for RoboWars, a competitive robotics event, capturing the spirit of engineering, innovation and competition.",
+   "dateCreated": "2026",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-roborace-2026-poster",
+   "name": "RoboRace 2026 Poster",
+   "description": "Promotional graphic for a robotics racing competition focused on speed, precision and engineering.",
+   "dateCreated": "2026",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-robosoccer-2026-poster",
+   "name": "RoboSoccer 2026 Poster",
+   "description": "Promotional graphic for a robotic football competition combining robotics, teamwork and competitive gameplay.",
+   "dateCreated": "2026",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-robomania-banner",
+   "name": "RoboMania Banner",
+   "description": "Event banner for RoboMania, a national-level robotics event, communicating its visual identity and competitive engineering culture.",
+   "dateCreated": "2026",
+   "creator": {
+    "@id": "#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "#design-loop-invitation",
+   "name": "LOOP Invitation",
+   "description": "Invitation design for LOOP, a national-level hackathon, communicating the event identity and extending a formal invitation.",
+   "dateCreated": "2026",
+   "creator": {
     "@id": "#person"
    }
   }

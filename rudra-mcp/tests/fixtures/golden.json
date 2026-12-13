@@ -999,10 +999,10 @@
   "schema_version": "1.0",
   "assessed": 6,
   "by_class": {
-   "direct_evidence": 2,
+   "direct_evidence": 3,
    "inferred": 0,
    "transferable": 0,
-   "self_reported": 3,
+   "self_reported": 2,
    "exploring": 0,
    "not_established": 1
   },
@@ -1069,22 +1069,35 @@
     "label": "Graphic design",
     "matched": "graphic designer",
     "level": "unspecified",
-    "classification": "self_reported",
-    "classification_label": "Self-reported",
+    "classification": "direct_evidence",
+    "classification_label": "Direct evidence",
     "evidence": [
-     "ev-exp-robotics-design"
+     "ev-design-fe-orientation",
+     "ev-design-robowars-poster",
+     "ev-design-robomania-id-card-design",
+     "ev-design-robowars-2026-poster",
+     "ev-design-roborace-2026-poster",
+     "ev-design-robosoccer-2026-poster",
+     "ev-design-robomania-banner",
+     "ev-design-loop-invitation"
     ],
     "projects": [],
     "reasoning": [
-     "Experience: College Robotics Club | Head of Graphic Designing: Led the club's graphic design work, including visual communication and digital presence."
+     "Design piece shown on this site: FE Orientation: FE Orientation (2025). Visual communication design for the First Year Engineering orientation programme, aimed at welcoming incoming engineering students.",
+     "Design piece shown on this site: RoboWars Poster: RoboWars Poster (2025). Promotional poster for RoboWars, communicating the competitive spirit of robotic combat and engineering innovation.",
+     "Design piece shown on this site: RoboMania ID Card Design: RoboMania ID Card Design (2026). Identity card design for RoboMania, a national-level robotics event, focusing on event branding and participant identification.",
+     "Design piece shown on this site: RoboWars 2026 Poster: RoboWars 2026 Poster (2026). Graphic design for RoboWars, a competitive robotics event, capturing the spirit of engineering, innovation and competition.",
+     "Design piece shown on this site: RoboRace 2026 Poster: RoboRace 2026 Poster (2026). Promotional graphic for a robotics racing competition focused on speed, precision and engineering.",
+     "Design piece shown on this site: RoboSoccer 2026 Poster: RoboSoccer 2026 Poster (2026). Promotional graphic for a robotic football competition combining robotics, teamwork and competitive gameplay.",
+     "Design piece shown on this site: RoboMania Banner: RoboMania Banner (2026). Event banner for RoboMania, a national-level robotics event, communicating its visual identity and competitive engineering culture.",
+     "Design piece shown on this site: LOOP Invitation: LOOP Invitation (2026). Invitation design for LOOP, a national-level hackathon, communicating the event identity and extending a formal invitation."
     ],
-    "limitations": [
-     "No design artefacts are published on this site yet.",
-     "Self-reported. No reviewed implementation evidence."
-    ],
+    "limitations": [],
     "related": [],
     "nearby": [],
-    "also": []
+    "also": [
+     "self_reported"
+    ]
    },
    {
     "entity": "next-js",

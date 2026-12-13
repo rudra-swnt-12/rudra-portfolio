@@ -650,7 +650,7 @@
    "id": "cap:creative-technology",
    "type": "capability",
    "label": "Creative technology",
-   "classification": "not_established"
+   "classification": "transferable"
   },
   {
    "id": "cap:data-analysis",
@@ -716,7 +716,7 @@
    "id": "cap:graphic-design",
    "type": "capability",
    "label": "Graphic design",
-   "classification": "self_reported"
+   "classification": "direct_evidence"
   },
   {
    "id": "cap:inference-optimization",
@@ -854,7 +854,7 @@
    "id": "cap:visual-communication",
    "type": "capability",
    "label": "Visual communication",
-   "classification": "self_reported"
+   "classification": "direct_evidence"
   },
   {
    "id": "evidence:ev-churn-description",
@@ -871,6 +871,70 @@
    "status": "pending_review",
    "evidence_type": "repository_description",
    "summary": "Agricultural machine learning project."
+  },
+  {
+   "id": "evidence:ev-design-fe-orientation",
+   "type": "evidence",
+   "label": "FE Orientation (2025). Visual communication design for the First Year Engineering orientat",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "FE Orientation (2025). Visual communication design for the First Year Engineering orientation programme, aimed at welcoming incoming engineering students."
+  },
+  {
+   "id": "evidence:ev-design-loop-invitation",
+   "type": "evidence",
+   "label": "LOOP Invitation (2026). Invitation design for LOOP, a national-level hackathon, communicat",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "LOOP Invitation (2026). Invitation design for LOOP, a national-level hackathon, communicating the event identity and extending a formal invitation."
+  },
+  {
+   "id": "evidence:ev-design-robomania-banner",
+   "type": "evidence",
+   "label": "RoboMania Banner (2026). Event banner for RoboMania, a national-level robotics event, comm",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "RoboMania Banner (2026). Event banner for RoboMania, a national-level robotics event, communicating its visual identity and competitive engineering culture."
+  },
+  {
+   "id": "evidence:ev-design-robomania-id-card-design",
+   "type": "evidence",
+   "label": "RoboMania ID Card Design (2026). Identity card design for RoboMania, a national-level robo",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "RoboMania ID Card Design (2026). Identity card design for RoboMania, a national-level robotics event, focusing on event branding and participant identification."
+  },
+  {
+   "id": "evidence:ev-design-roborace-2026-poster",
+   "type": "evidence",
+   "label": "RoboRace 2026 Poster (2026). Promotional graphic for a robotics racing competition focused",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "RoboRace 2026 Poster (2026). Promotional graphic for a robotics racing competition focused on speed, precision and engineering."
+  },
+  {
+   "id": "evidence:ev-design-robosoccer-2026-poster",
+   "type": "evidence",
+   "label": "RoboSoccer 2026 Poster (2026). Promotional graphic for a robotic football competition comb",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "RoboSoccer 2026 Poster (2026). Promotional graphic for a robotic football competition combining robotics, teamwork and competitive gameplay."
+  },
+  {
+   "id": "evidence:ev-design-robowars-2026-poster",
+   "type": "evidence",
+   "label": "RoboWars 2026 Poster (2026). Graphic design for RoboWars, a competitive robotics event, ca",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "RoboWars 2026 Poster (2026). Graphic design for RoboWars, a competitive robotics event, capturing the spirit of engineering, innovation and competition."
+  },
+  {
+   "id": "evidence:ev-design-robowars-poster",
+   "type": "evidence",
+   "label": "RoboWars Poster (2025). Promotional poster for RoboWars, communicating the competitive spi",
+   "status": "reviewed",
+   "evidence_type": "design_artifact",
+   "summary": "RoboWars Poster (2025). Promotional poster for RoboWars, communicating the competitive spirit of robotic combat and engineering innovation."
   },
   {
    "id": "evidence:ev-exp-eyantra",
@@ -1392,6 +1456,54 @@
    "stage": "Future interest"
   },
   {
+   "id": "design:design-fe-orientation",
+   "type": "design",
+   "label": "FE Orientation",
+   "summary": "Visual communication design for the First Year Engineering orientation programme, aimed at welcoming incoming engineering students."
+  },
+  {
+   "id": "design:design-loop-invitation",
+   "type": "design",
+   "label": "LOOP Invitation",
+   "summary": "Invitation design for LOOP, a national-level hackathon, communicating the event identity and extending a formal invitation."
+  },
+  {
+   "id": "design:design-robomania-banner",
+   "type": "design",
+   "label": "RoboMania Banner",
+   "summary": "Event banner for RoboMania, a national-level robotics event, communicating its visual identity and competitive engineering culture."
+  },
+  {
+   "id": "design:design-robomania-id-card-design",
+   "type": "design",
+   "label": "RoboMania ID Card Design",
+   "summary": "Identity card design for RoboMania, a national-level robotics event, focusing on event branding and participant identification."
+  },
+  {
+   "id": "design:design-roborace-2026-poster",
+   "type": "design",
+   "label": "RoboRace 2026 Poster",
+   "summary": "Promotional graphic for a robotics racing competition focused on speed, precision and engineering."
+  },
+  {
+   "id": "design:design-robosoccer-2026-poster",
+   "type": "design",
+   "label": "RoboSoccer 2026 Poster",
+   "summary": "Promotional graphic for a robotic football competition combining robotics, teamwork and competitive gameplay."
+  },
+  {
+   "id": "design:design-robowars-2026-poster",
+   "type": "design",
+   "label": "RoboWars 2026 Poster",
+   "summary": "Graphic design for RoboWars, a competitive robotics event, capturing the spirit of engineering, innovation and competition."
+  },
+  {
+   "id": "design:design-robowars-poster",
+   "type": "design",
+   "label": "RoboWars Poster",
+   "summary": "Promotional poster for RoboWars, communicating the competitive spirit of robotic combat and engineering innovation."
+  },
+  {
    "id": "repo:churn",
    "type": "repository",
    "label": "rudra-swnt-12/Customer_Churn_Predictor",
@@ -1771,6 +1883,46 @@
    "source": "tech:yolo",
    "target": "cap:computer-vision",
    "type": "belongsTo"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-fe-orientation",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-loop-invitation",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-robomania-banner",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-robomania-id-card-design",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-roborace-2026-poster",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-robosoccer-2026-poster",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-robowars-2026-poster",
+   "type": "created"
+  },
+  {
+   "source": "person:self",
+   "target": "design:design-robowars-poster",
+   "type": "created"
   },
   {
    "source": "experience:exp-college-robotics-club-head-of-graphic-designing",
@@ -2819,6 +2971,46 @@
   },
   {
    "source": "cap:graphic-design",
+   "target": "evidence:ev-design-fe-orientation",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-loop-invitation",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-robomania-banner",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-robomania-id-card-design",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-roborace-2026-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-robosoccer-2026-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-robowars-2026-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
+   "target": "evidence:ev-design-robowars-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:graphic-design",
    "target": "evidence:ev-exp-robotics-design",
    "type": "supportedBy"
   },
@@ -2925,6 +3117,46 @@
   {
    "source": "cap:synthetic-data",
    "target": "evidence:ev-generative-data-studio",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-fe-orientation",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-loop-invitation",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-robomania-banner",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-robomania-id-card-design",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-roborace-2026-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-robosoccer-2026-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-robowars-2026-poster",
+   "type": "supportedBy"
+  },
+  {
+   "source": "cap:visual-communication",
+   "target": "evidence:ev-design-robowars-poster",
    "type": "supportedBy"
   },
   {
